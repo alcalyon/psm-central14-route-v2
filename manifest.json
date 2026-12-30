@@ -1,0 +1,15 @@
+{
+  "name": "중앙팀 14곳 v2",
+  "short_name": "중앙14 v2",
+  "description": "PS&M 중앙팀 14곳 네이버 지도 직결 · 대중교통·도보 길찾기 · 을지로 도보 순회 (국수3)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#eef1f7",
+  "background_color": "#eef1f7",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

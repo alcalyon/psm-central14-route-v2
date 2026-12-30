@@ -1,0 +1,1755 @@
+<!doctype html>
+<html lang="ko" data-theme="auto">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#eef1f7" />
+<script>try{var t=localStorage.getItem("cjung14.v2.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="중앙14 v2" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<title>중앙팀 14곳 v2 · 네이버 지도 직결</title>
+<style>
+/* 국수3 — 소프트 글래스모피즘 + 뉴모피즘 하이브리드 (glass-calendar / happy-delivery-route 레퍼런스) */
+:root{
+  color-scheme: light dark;
+  --bg: linear-gradient(180deg,#eef1f7 0%,#e7ebf4 55%,#eef0f5 100%);
+  --blob-a: rgba(186,210,255,.55);
+  --blob-b: rgba(255,224,198,.58);
+  --blob-c: rgba(255,255,255,.85);
+  --blob-d: rgba(214,226,255,.5);
+
+  --text: #171b23;
+  --text-2: #3c4554;
+  --muted: #5f6979;
+  --dim: #a2abb9;
+  --accent: #ff6a33;
+  --accent-text: #cf470f;
+  --dot-orange: #ff6a33;
+  --dot-blue: #3b82f6;
+  --dot-red: #ef4444;
+  --dot-gray: #9aa3b1;
+  --dot-ring: rgba(120,132,150,.55);
+  --blue-text: #1d5fd1;
+  --red-text: #c92c26;
+
+  --card-bg: linear-gradient(155deg, rgba(255,255,255,.84) 0%, rgba(247,249,253,.64) 48%, rgba(240,244,251,.60) 100%);
+  --card-border: rgba(255,255,255,.92);
+  --card-shadow: 0 30px 70px -18px rgba(73,92,130,.30), 0 8px 24px -8px rgba(73,92,130,.16), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.45);
+  --panel-bg: linear-gradient(180deg, rgba(255,255,255,.64), rgba(246,248,252,.46));
+  --panel-border: rgba(255,255,255,.78);
+  --panel-shadow: inset 0 2px 5px rgba(84,102,138,.10), inset 0 -1px 0 rgba(255,255,255,.55), 0 1px 0 rgba(255,255,255,.6);
+  --seg-bg: rgba(226,232,243,.58);
+  --seg-shadow: inset 0 2px 4px rgba(84,102,138,.16), inset 0 -1px 0 rgba(255,255,255,.7);
+  --seg-active: linear-gradient(180deg,#ffffff,#f2f5fa);
+  --seg-active-shadow: 0 4px 12px rgba(84,102,138,.22), inset 0 1px 0 #ffffff;
+  --pill-bg: linear-gradient(180deg, rgba(255,255,255,.92), rgba(238,242,249,.72));
+  --pill-shadow: 0 4px 12px rgba(84,102,138,.18), inset 0 1px 0 #fff;
+  --cell-active-bg: linear-gradient(180deg,#ffffff,#edf0f6);
+  --cell-active-shadow: 0 4px 12px rgba(84,102,138,.24), inset 0 1px 0 #fff;
+  --divider: rgba(120,135,160,.18);
+  --toast-bg: rgba(28,33,44,.92);
+  --toast-text: #ffffff;
+  --input-bg: rgba(255,255,255,.7);
+
+  --cta-bg: linear-gradient(180deg,#313b4e 0%,#1c2331 100%);
+  --cta-text: #ffffff;
+  --cta-shadow: 0 10px 22px -6px rgba(30,42,66,.42), inset 0 1px 0 rgba(255,255,255,.18);
+  --chip-blue-bg: rgba(59,130,246,.12);
+  --chip-orange-bg: rgba(255,106,51,.14);
+  --danger-bg: linear-gradient(180deg,#ff6f68,#e0362e);
+}
+:root[data-theme="dark"]{
+  --bg: linear-gradient(180deg,#161a22 0%,#10131a 60%,#141821 100%);
+  --blob-a: rgba(46,74,128,.55);
+  --blob-b: rgba(120,66,36,.45);
+  --blob-c: rgba(40,50,70,.55);
+  --blob-d: rgba(60,48,96,.4);
+
+  --text: #f4f6fa;
+  --text-2: #c3cbd8;
+  --muted: #9aa5b7;
+  --dim: #5d6678;
+  --accent: #ff7a45;
+  --accent-text: #ff9166;
+  --dot-orange: #ff7a45;
+  --dot-blue: #4f93ff;
+  --dot-red: #ff5f57;
+  --dot-gray: #6b7484;
+  --dot-ring: rgba(160,172,190,.55);
+  --blue-text: #82b4ff;
+  --red-text: #ff8c85;
+
+  --card-bg: linear-gradient(155deg, rgba(52,60,74,.80) 0%, rgba(34,40,51,.76) 55%, rgba(26,31,40,.80) 100%);
+  --card-border: rgba(255,255,255,.10);
+  --card-shadow: 0 30px 70px -18px rgba(0,0,0,.65), 0 8px 24px -8px rgba(0,0,0,.45), inset 0 1.2px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.04);
+  --panel-bg: linear-gradient(180deg, rgba(16,20,27,.55), rgba(28,34,44,.40));
+  --panel-border: rgba(255,255,255,.06);
+  --panel-shadow: inset 0 2px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 rgba(255,255,255,.05);
+  --seg-bg: rgba(12,15,21,.55);
+  --seg-shadow: inset 0 2px 4px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.07);
+  --seg-active: linear-gradient(180deg,#4a5364,#3a4252);
+  --seg-active-shadow: 0 4px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18);
+  --pill-bg: linear-gradient(180deg, rgba(70,79,95,.72), rgba(44,51,63,.72));
+  --pill-shadow: 0 4px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  --cell-active-bg: linear-gradient(180deg,#4d5668,#3d4555);
+  --cell-active-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
+  --divider: rgba(255,255,255,.08);
+  --toast-bg: rgba(240,244,250,.95);
+  --toast-text: #151a22;
+  --input-bg: rgba(255,255,255,.07);
+
+  --cta-bg: linear-gradient(180deg,#f5f8fd 0%,#dde5f1 100%);
+  --cta-text: #171b23;
+  --cta-shadow: 0 10px 22px -6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.9);
+  --chip-blue-bg: rgba(79,147,255,.20);
+  --chip-orange-bg: rgba(255,122,69,.20);
+  --danger-bg: linear-gradient(180deg,#ff7f78,#d93a32);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"]{
+    --bg: linear-gradient(180deg,#161a22 0%,#10131a 60%,#141821 100%);
+    --blob-a: rgba(46,74,128,.55);
+    --blob-b: rgba(120,66,36,.45);
+    --blob-c: rgba(40,50,70,.55);
+    --blob-d: rgba(60,48,96,.4);
+    --text: #f4f6fa;
+    --text-2: #c3cbd8;
+    --muted: #9aa5b7;
+    --dim: #5d6678;
+    --accent: #ff7a45;
+    --accent-text: #ff9166;
+    --dot-orange: #ff7a45;
+    --dot-blue: #4f93ff;
+    --dot-red: #ff5f57;
+    --dot-gray: #6b7484;
+    --dot-ring: rgba(160,172,190,.55);
+    --blue-text: #82b4ff;
+    --red-text: #ff8c85;
+    --card-bg: linear-gradient(155deg, rgba(52,60,74,.80) 0%, rgba(34,40,51,.76) 55%, rgba(26,31,40,.80) 100%);
+    --card-border: rgba(255,255,255,.10);
+    --card-shadow: 0 30px 70px -18px rgba(0,0,0,.65), 0 8px 24px -8px rgba(0,0,0,.45), inset 0 1.2px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.04);
+    --panel-bg: linear-gradient(180deg, rgba(16,20,27,.55), rgba(28,34,44,.40));
+    --panel-border: rgba(255,255,255,.06);
+    --panel-shadow: inset 0 2px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06), 0 1px 0 rgba(255,255,255,.05);
+    --seg-bg: rgba(12,15,21,.55);
+    --seg-shadow: inset 0 2px 4px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.07);
+    --seg-active: linear-gradient(180deg,#4a5364,#3a4252);
+    --seg-active-shadow: 0 4px 12px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18);
+    --pill-bg: linear-gradient(180deg, rgba(70,79,95,.72), rgba(44,51,63,.72));
+    --pill-shadow: 0 4px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+    --cell-active-bg: linear-gradient(180deg,#4d5668,#3d4555);
+    --cell-active-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.18);
+    --divider: rgba(255,255,255,.08);
+    --toast-bg: rgba(240,244,250,.95);
+    --toast-text: #151a22;
+    --input-bg: rgba(255,255,255,.07);
+    --cta-bg: linear-gradient(180deg,#f5f8fd 0%,#dde5f1 100%);
+    --cta-text: #171b23;
+    --cta-shadow: 0 10px 22px -6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.9);
+    --chip-blue-bg: rgba(79,147,255,.20);
+    --chip-orange-bg: rgba(255,122,69,.20);
+    --danger-bg: linear-gradient(180deg,#ff7f78,#d93a32);
+  }
+}
+
+*,*::before,*::after{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; background:#eef1f7; }
+html[data-theme="dark"]{ background:#10131a; }
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{ background:#10131a; }
+}
+body{
+  min-height:100dvh;
+  font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  background-attachment: fixed;
+  font-size:14px; line-height:1.4;
+  word-break: keep-all; overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color .35s ease, color .35s ease;
+}
+body::before{
+  content:""; position: fixed; inset: -12%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 34% at 16% 12%, var(--blob-a), transparent 70%),
+    radial-gradient(46% 36% at 88% 22%, var(--blob-b), transparent 70%),
+    radial-gradient(52% 40% at 50% 94%, var(--blob-c), transparent 72%),
+    radial-gradient(38% 30% at 80% 70%, var(--blob-d), transparent 72%);
+  filter: blur(6px);
+}
+button, input, select, textarea{ font: inherit; color: inherit; }
+button{ cursor:pointer; border:0; background:none; padding:0; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+a{ color: inherit; }
+code{ font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.92em; }
+[hidden]{ display:none !important; }
+.sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+.app{
+  width:100%; max-width:520px; margin:0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 14px calc(env(safe-area-inset-bottom, 0px) + 30px);
+}
+
+/* ── header (국수3 hero) ─────────────────── */
+.top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding: 4px 4px 14px; }
+.top-main{ min-width:0; }
+.top-kicker{
+  display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+  margin:0 0 5px; font-size:12.5px; font-weight:700; color: var(--muted); letter-spacing:-.005em;
+}
+.dot{ display:inline-block; width:6px; height:6px; border-radius:50%; flex:0 0 auto; }
+.dot.orange{ background: var(--dot-orange); }
+.dot.blue{ background: var(--dot-blue); }
+.dot.red{ background: var(--dot-red); }
+.dot.gray{ background: var(--dot-gray); }
+.top-tag{
+  display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px;
+  font-size:11px; font-weight:800; letter-spacing:.01em; color: var(--blue-text); background: var(--chip-blue-bg); white-space:nowrap;
+}
+.top h1{ margin:0; font-size:34px; font-weight:800; letter-spacing:-.045em; line-height:1.05; color: var(--text); }
+.top .top-num{ color: var(--accent); font-weight:800; font-size:1.1em; }
+.top .sub{ margin:7px 0 0; font-size:12.5px; font-weight:600; line-height:1.42; color: var(--muted); }
+.icon-btn{
+  width:44px; height:44px; flex:0 0 44px; border-radius:50%;
+  display:grid; place-items:center; color: var(--text-2);
+  background: var(--pill-bg); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  transition: transform .15s ease, background .3s ease;
+}
+.icon-btn:active{ transform: scale(.94); }
+.icon-btn svg{ display:block; }
+
+/* ── 공통 카드 (프로스티드 글래스) ───────── */
+.f-form, .tour-card, .recent-box, .p-form, .detail, .info-box, .all-list, .guide-box{
+  background: var(--card-bg);
+  border:1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+
+/* ── section heads ──────────────────────── */
+.sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding: 2px 6px 7px; }
+.sec-head h2{ margin:0; display:flex; align-items:center; gap:7px; font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color: var(--text); }
+.sec-head h2::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--dot-orange); flex:none; }
+.sec-count{ font-size:12px; font-weight:700; color: var(--muted); text-align:right; min-width:0; }
+
+/* ── finder ─────────────────────────────── */
+.finder{ margin-bottom:12px; }
+.f-form{ display:grid; gap:8px; padding:12px 12px 13px; border-radius:34px; }
+.f-top{ display:grid; grid-template-columns: minmax(0,1fr) 48px; grid-template-areas:"from swap" "to swap"; gap:6px 4px; }
+.f-col{ display:grid; gap:6px; min-width:0; }
+.f-col--from{ grid-area:from; }
+.f-col--to{ grid-area:to; }
+.f-field{
+  position:relative; display:flex; align-items:center; gap:8px; height:48px; padding:0 10px 0 13px;
+  background: var(--panel-bg); border-radius:16px; border:1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow); transition: border-color .15s ease;
+}
+.f-field:focus-within{ border-color: var(--accent); }
+.f-field label{ flex:none; display:inline-flex; align-items:center; font-size:12px; font-weight:700; color: var(--muted); letter-spacing:-.01em; }
+.f-field label::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; background: var(--dot, var(--dot-orange)); }
+.f-field--from{ --dot: var(--dot-orange); }
+.f-field--to{ --dot: var(--dot-blue); }
+.f-field select{
+  flex:1; min-width:0; width:100%; height:100%; border:0; background:transparent;
+  appearance:none; -webkit-appearance:none; outline:none;
+  font-size:16px; font-weight:700; letter-spacing:-.02em; color: var(--text);
+  padding:0 20px 0 0; text-overflow:ellipsis;
+}
+.f-caret{
+  position:absolute; right:13px; top:50%; width:7px; height:7px;
+  border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+  transform: translateY(-68%) rotate(45deg); pointer-events:none; border-radius:1px;
+}
+.f-swap{
+  grid-area:swap; align-self:center; justify-self:center;
+  width:46px; height:46px; border-radius:50%;
+  background: var(--pill-bg); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  color: var(--accent-text); font-size:18px; font-weight:800; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  transition: transform .15s ease;
+}
+.f-swap:active{ transform: scale(.94); }
+.f-custom{ display:flex; gap:4px; min-width:0; }
+.f-cinput{
+  flex:1; min-width:0; width:100%; height:46px; padding:0 13px;
+  border-radius:16px; background: var(--input-bg); border:1px solid var(--accent);
+  box-shadow: var(--panel-shadow); font-size:16px; font-weight:600; color: var(--text);
+  appearance:none; -webkit-appearance:none; outline:none;
+}
+.f-cinput::placeholder{ color: var(--dim); font-weight:500; font-size:13px; }
+.f-locbar{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:6px 8px 6px 12px; border-radius:16px;
+  background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+}
+.f-locbar.is-ok{ background: var(--chip-orange-bg); }
+.f-locstat{ margin:0; min-width:0; font-size:11.5px; font-weight:600; line-height:1.4; color: var(--muted); }
+.f-locbar.is-ok .f-locstat{ color: var(--accent-text); }
+.f-reloc{
+  flex:none; display:inline-flex; align-items:center; justify-content:center; gap:2px;
+  min-height:34px; padding:0 11px; border-radius:999px;
+  background: var(--pill-bg); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  color: var(--text-2); font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  transition: transform .15s ease;
+}
+.f-reloc:active{ transform: scale(.95); }
+.f-eta{
+  display:grid; gap:2px; padding:9px 12px 10px; border-radius:18px;
+  background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+}
+.f-eta-main{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4; color: var(--text); }
+.f-eta-sub{ font-size:10.5px; font-weight:500; line-height:1.4; color: var(--muted); }
+.f-eta.is-wait .f-eta-main{ color: var(--muted); font-weight:700; }
+
+/* ── 교통수단 세그먼트 (국수3 seg) ───────── */
+.f-mode{
+  position:relative; display:grid; grid-template-columns:1fr 1fr; padding:4px; border-radius:999px;
+  background: var(--seg-bg); box-shadow: var(--seg-shadow); border:1px solid var(--panel-border);
+}
+.f-mode .seg-thumb{
+  position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:999px;
+  background: var(--seg-active); box-shadow: var(--seg-active-shadow);
+  transition: transform .3s cubic-bezier(.3,.8,.3,1);
+}
+.f-mode[data-active="walk"] .seg-thumb{ transform: translateX(100%); }
+.f-mode button{
+  position:relative; z-index:1; min-height:44px; border-radius:999px;
+  font-size:14px; font-weight:800; letter-spacing:-.02em; color: var(--muted);
+  display:flex; align-items:center; justify-content:center; gap:4px; transition: color .2s ease;
+}
+.f-mode button[aria-pressed="true"]{ color: var(--accent-text); }
+
+.f-btns{ display:grid; gap:7px; }
+.f-go{
+  min-height:54px; padding:4px 14px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
+  background: var(--cta-bg); color: var(--cta-text); box-shadow: var(--cta-shadow);
+  font-size:15px; font-weight:800; letter-spacing:-.01em; line-height:1.3; text-decoration:none;
+  transition: transform .15s ease, opacity .2s ease;
+}
+.f-go:active{ transform: scale(.97); }
+.f-go.is-off{ opacity:.45; box-shadow:none; }
+.f-web, .f-kakao{
+  min-height:48px; padding:4px 14px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
+  background: var(--pill-bg); color: var(--text-2); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3; text-decoration:none;
+  transition: transform .15s ease;
+}
+.f-web:active, .f-kakao:active{ transform: scale(.97); }
+.f-web.is-off, .f-kakao.is-off{ opacity:.45; }
+.f-note, .f-warn{ margin:0; border-radius:14px; padding:8px 11px; font-size:11.5px; font-weight:600; line-height:1.45; }
+.f-note{ background: var(--chip-orange-bg); color: var(--accent-text); }
+.f-warn{ background: rgba(239,68,68,.10); color: var(--red-text); }
+.f-btns.is-flash .f-go, .f-btns.is-flash .f-web{ animation: v2flash .55s ease-in-out 3; }
+@keyframes v2flash{ 0%,100%{ box-shadow: var(--cta-shadow); } 50%{ box-shadow: 0 0 0 4px rgba(255,106,51,.38), 0 10px 22px -6px rgba(30,42,66,.42); } }
+
+/* ── 을지로 도보 순회 프리셋 ──────────────── */
+.tour{ margin-bottom:12px; }
+.tour-card{ border-radius:34px; padding:13px 13px 14px; display:grid; gap:8px; }
+.tour-head{ display:flex; align-items:center; gap:7px; }
+.tour-head h2{ margin:0; display:flex; align-items:center; gap:7px; font-size:15px; font-weight:800; letter-spacing:-.03em; color: var(--text); }
+.tour-head h2::before{ content:""; width:7px; height:7px; border-radius:50%; background: var(--dot-orange); }
+.tour-badge{ margin-left:auto; display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px; font-size:10.5px; font-weight:800; color: var(--blue-text); background: var(--chip-blue-bg); white-space:nowrap; }
+.tour-flow{ margin:0; font-size:12.5px; font-weight:700; line-height:1.5; color: var(--text-2); }
+.tour-flow .arr{ color: var(--dim); font-weight:600; }
+.tour-total{ margin:0; font-size:11.5px; font-weight:600; color: var(--muted); }
+.tour-sub{ margin:5px 0 0; padding-top:10px; border-top:1px solid var(--divider); font-size:12px; font-weight:800; color: var(--accent-text); letter-spacing:-.01em; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.tour-sub span{ font-size:10.5px; font-weight:600; color: var(--dim); }
+.tour-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.tour-chip{
+  min-height:40px; padding:0 13px; border-radius:999px;
+  background: var(--pill-bg); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  color: var(--text-2); font-size:12px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:4px; transition: transform .15s ease;
+}
+.tour-chip:active{ transform: scale(.95); }
+.tour-chip.is-direct{ background: var(--cell-active-bg); box-shadow: var(--cell-active-shadow); color: var(--accent-text); }
+
+/* ── 최근 이동 ──────────────────────────── */
+.recent{ margin-bottom:12px; }
+.recent-box{ border-radius:28px; padding:11px 12px 12px; display:grid; gap:7px; }
+.recent-title{ margin:0; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color: var(--muted); letter-spacing:-.01em; }
+.recent-title::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--dot-blue); }
+.recent-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.recent-chip{
+  min-height:38px; padding:0 12px; border-radius:999px;
+  background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+  color: var(--text-2); font-size:11.5px; font-weight:700; letter-spacing:-.02em;
+  display:inline-flex; align-items:center; gap:4px; max-width:100%; transition: transform .15s ease;
+}
+.recent-chip:active{ transform: scale(.96); }
+.recent-chip .rc-mode{ font-size:10px; font-weight:800; color: var(--accent-text); }
+
+/* ── picker / 매장 상세 ──────────────────── */
+.picker{ margin-bottom:12px; }
+.p-form{ padding:8px; border-radius:30px; margin-bottom:10px; }
+.p-field{
+  position:relative; display:flex; align-items:center; gap:8px; height:48px; padding:0 11px 0 13px;
+  background: var(--panel-bg); border-radius:16px; border:1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+  transition: border-color .15s ease;
+}
+.p-field:focus-within{ border-color: var(--accent); }
+.p-field label{ flex:none; display:inline-flex; align-items:center; font-size:12px; font-weight:700; color: var(--muted); letter-spacing:-.01em; }
+.p-field label::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; background: var(--dot-orange); }
+.p-field select{
+  flex:1; min-width:0; width:100%; height:100%; border:0; background:transparent;
+  appearance:none; -webkit-appearance:none; outline:none;
+  font-size:16px; font-weight:700; letter-spacing:-.02em; color: var(--text); padding:0 22px 0 0; text-overflow:ellipsis;
+}
+.p-caret{
+  position:absolute; right:14px; top:50%; width:7px; height:7px;
+  border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+  transform: translateY(-68%) rotate(45deg); pointer-events:none; border-radius:1px;
+}
+.p-area{ display:grid; gap:8px; }
+.detail{ border-radius:34px; padding:14px 15px 15px; display:grid; gap:9px; min-width:0; }
+.d-head{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 6px; min-width:0; }
+.d-name{ margin:0; font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.25; min-width:0; }
+.d-tel{
+  justify-self:start; display:inline-flex; align-items:center; min-height:44px; margin:-8px 0; padding:2px 0;
+  font-size:22px; font-weight:800; letter-spacing:-.015em; line-height:1.2; color: var(--text);
+  text-decoration:underline; text-decoration-color: var(--accent); text-decoration-thickness:2.5px; text-underline-offset:5px;
+}
+.d-tel:active{ opacity:.6; }
+.d-actions{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.d-route{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.d-btn{
+  min-height:44px; padding:0 6px; border-radius:999px;
+  background: var(--pill-bg); color: var(--text-2); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  font-size:12.5px; font-weight:800; letter-spacing:-.02em;
+  display:flex; align-items:center; justify-content:center; gap:3px; text-decoration:none; white-space:nowrap;
+  transition: transform .15s ease;
+}
+.d-btn:active{ transform: scale(.96); }
+.d-btn.primary{ background: var(--cta-bg); color: var(--cta-text); border-color:transparent; box-shadow: var(--cta-shadow); }
+.d-route .d-btn{ font-size:13px; }
+.d-route .d-btn.is-on{ background: var(--cell-active-bg); color: var(--accent-text); box-shadow: var(--cell-active-shadow); }
+.d-mapapp{
+  min-height:48px; padding:4px 12px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
+  background: var(--cta-bg); color: var(--cta-text); box-shadow: var(--cta-shadow);
+  font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3; text-decoration:none;
+  transition: transform .15s ease;
+}
+.d-mapapp:active{ transform: scale(.97); }
+.d-box{ background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow); border-radius:18px; padding:9px 12px 10px; }
+.d-k{ display:block; font-size:11px; font-weight:700; color: var(--muted); letter-spacing:-.01em; margin-bottom:1px; }
+.d-addr{ margin:0; font-size:13px; font-weight:600; line-height:1.45; color: var(--text); }
+.d-loc{ margin:0; font-size:12.5px; font-weight:500; line-height:1.45; color: var(--text-2); }
+.copyfallback{ padding:9px 11px; border-radius:16px; background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow); }
+.copyfallback p{ margin:0 0 4px; font-size:11px; font-weight:600; color: var(--muted); }
+.copyfallback textarea{
+  width:100%; height:54px; resize:none; border:1px solid var(--panel-border); border-radius:12px;
+  background: var(--input-bg); padding:6px 8px; font-size:12.5px; line-height:1.35;
+}
+.p-role{
+  display:inline-flex; align-items:center; align-self:center;
+  font-size:10.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3;
+  padding:2px 8px; border-radius:999px; white-space:nowrap;
+}
+.p-role.role-from{ color: var(--accent-text); background: var(--chip-orange-bg); }
+.p-role.role-to{ color: var(--blue-text); background: var(--chip-blue-bg); }
+.s-zone{
+  display:inline-flex; align-items:center; align-self:center;
+  font-size:10.5px; font-weight:700; letter-spacing:-.01em; line-height:1.3;
+  padding:2px 8px; border-radius:999px; background: var(--panel-bg); color: var(--muted); box-shadow: var(--panel-shadow); white-space:nowrap;
+}
+
+/* ── 스팟·충전 거점 ──────────────────────── */
+.info{ margin-bottom:12px; }
+.info-box{ border-radius:30px; padding:0 14px; }
+.info-box > summary{ list-style:none; cursor:pointer; min-height:52px; display:flex; align-items:center; gap:6px; font-size:15px; font-weight:800; letter-spacing:-.03em; }
+.info-box > summary::-webkit-details-marker{ display:none; }
+.info-box > summary .sum-caret{ margin-left:auto; }
+.info-body{ display:grid; gap:8px; padding-bottom:13px; }
+.info-sub{ margin:2px 0 0; font-size:12px; font-weight:800; color: var(--accent-text); letter-spacing:-.01em; }
+.spot-list{ display:grid; gap:6px; }
+.spot-item{
+  position:relative; background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+  border-radius:18px; padding:9px 12px 10px 24px; display:grid; gap:2px;
+}
+.spot-item::before{ content:""; position:absolute; left:12px; top:15px; width:6px; height:6px; border-radius:50%; background: var(--dot-orange); }
+.spot-item:nth-child(2)::before{ background: var(--dot-blue); }
+.spot-item:nth-child(3)::before{ background: var(--dot-red); }
+.spot-item:nth-child(4)::before{ background: var(--dot-gray); }
+.spot-item b{ font-size:12.5px; font-weight:800; letter-spacing:-.02em; color: var(--text); }
+.spot-item span{ font-size:11.5px; font-weight:500; color: var(--muted); line-height:1.4; }
+.info-note{ margin:0; font-size:10.5px; font-weight:500; color: var(--dim); line-height:1.4; }
+
+/* ── 전체 매장 목록 ──────────────────────── */
+.stores{ margin-bottom:12px; }
+.all-list{ border-radius:30px; padding:0 12px; }
+.all-list > summary{ list-style:none; cursor:pointer; min-height:52px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.all-list > summary::-webkit-details-marker{ display:none; }
+.all-list > summary h2{ display:inline-flex; align-items:center; gap:6px; margin:0; font-size:15px; font-weight:800; letter-spacing:-.03em; line-height:1.3; }
+.all-list > summary h2::before{ content:""; width:6px; height:6px; border-radius:50%; background: var(--dot-orange); }
+.all-list > summary:active{ opacity:.7; }
+.sum-caret{
+  display:inline-block; width:7px; height:7px; margin-left:2px;
+  border-right:2px solid var(--muted); border-bottom:2px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px); transition: transform .18s ease; border-radius:1px;
+}
+details[open] > summary .sum-caret{ transform: rotate(-135deg) translateY(-1px); }
+.storelist{ display:grid; gap:9px; padding-bottom:12px; }
+.s-card{
+  background: var(--panel-bg); border:1px solid var(--panel-border); box-shadow: var(--panel-shadow);
+  border-radius:24px; padding:11px 13px 12px; min-width:0;
+}
+.s-top{ display:flex; align-items:baseline; gap:4px 6px; flex-wrap:wrap; min-width:0; }
+.s-name{ margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.03em; line-height:1.25; }
+.s-tel{
+  margin-left:auto; font-size:15px; font-weight:700; letter-spacing:-.01em; color: var(--text);
+  text-decoration:underline; text-decoration-color: var(--accent); text-decoration-thickness:2.5px; text-underline-offset:4px; white-space:nowrap;
+}
+.s-tel:active{ opacity:.6; }
+.s-loc{ margin:4px 0 0; font-size:12.5px; font-weight:500; color: var(--text-2); line-height:1.4; }
+.s-addr{ margin:1px 0 0; font-size:11.5px; font-weight:400; color: var(--muted); line-height:1.35; }
+.s-actions{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-top:9px; }
+.act{
+  min-height:42px; padding:0 3px; border-radius:999px;
+  background: var(--pill-bg); color: var(--text-2); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
+  font-size:12px; font-weight:700; letter-spacing:-.02em;
+  display:flex; align-items:center; justify-content:center; gap:3px; text-decoration:none; white-space:nowrap;
+  transition: transform .15s ease;
+}
+.act:active{ transform: scale(.96); }
+.act.call{ background: var(--cta-bg); color: var(--cta-text); border-color:transparent; box-shadow: var(--cta-shadow); font-weight:800; }
+.act.setfrom.is-on, .act.setto.is-on{ background: var(--cell-active-bg); color: var(--accent-text); box-shadow: var(--cell-active-shadow); }
+.act.mapapp{ background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+
+/* ── 홈 화면 추가 안내 ────────────────────── */
+.guide{ margin-bottom:12px; }
+.guide-box{ border-radius:30px; padding:0 14px; }
+.guide-box > summary{ list-style:none; cursor:pointer; min-height:52px; display:flex; align-items:center; gap:6px; font-size:14px; font-weight:800; letter-spacing:-.02em; }
+.guide-box > summary::-webkit-details-marker{ display:none; }
+.guide-box > summary .sum-caret{ margin-left:auto; }
+.g-steps{ margin:0 0 10px; padding-left:18px; display:grid; gap:6px; font-size:12.5px; font-weight:500; line-height:1.5; color: var(--text-2); }
+.g-steps li::marker{ font-weight:800; color: var(--accent-text); }
+.g-steps b{ font-weight:800; color: var(--text); }
+.g-steps code{ font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11px; font-weight:600; background: var(--panel-bg); box-shadow: var(--panel-shadow); border-radius:7px; padding:1px 6px; word-break:break-all; }
+.g-note{ margin:0 0 12px; font-size:11px; font-weight:500; color: var(--muted); line-height:1.45; }
+.foot{ margin:4px 8px 0; font-size:10.5px; color: var(--dim); line-height:1.45; text-align:center; }
+
+/* ── toast ──────────────────────────────── */
+.toast{
+  position:fixed; left:50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index:80;
+  transform: translate(-50%, 12px); background: var(--toast-bg); color: var(--toast-text);
+  padding:11px 18px; border-radius:999px; font-size:13.5px; font-weight:600;
+  opacity:0; pointer-events:none; transition: opacity .22s ease, transform .22s ease;
+  width:max-content; max-width: calc(100% - 40px); white-space:normal; text-align:center; line-height:1.4;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{ opacity:1; transform: translate(-50%, 0); }
+
+/* ── 넓은 화면 ───────────────────────────── */
+@media (min-width: 780px){
+  .app{ max-width: 920px; padding-top: 24px; }
+  .top h1{ font-size: 40px; }
+  .storelist{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-main">
+      <p class="top-kicker"><span class="dot orange" aria-hidden="true"></span>PS&M 중앙팀<span class="top-tag">v2 · 네이버 지도 직결</span></p>
+      <h1>중앙팀 <span class="top-num">14</span>곳</h1>
+      <p class="sub">출발 → 도착 원탭 길찾기(대중교통·도보) · 을지로 도보 순회 · 매장 조회 · 전화 걸기</p>
+    </div>
+    <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 전환">
+      <svg id="icoMoon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
+      <svg id="icoSun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+    </button>
+  </header>
+
+  <section class="tour" id="tour" aria-labelledby="tourTitle">
+    <div class="tour-card">
+      <div class="tour-head">
+        <h2 id="tourTitle">🚶 을지로 도보 순회</h2>
+        <span class="tour-badge">원탭 프리셋</span>
+      </div>
+      <p class="tour-flow">을지로 <span class="arr">→</span> 무교(12분) <span class="arr">→</span> 광화문(8분) <span class="arr">→</span> 공평(8분) <span class="arr">→</span> 종로센터(15분)</p>
+      <p class="tour-total">총 약 43분 · 2.5km (체류시간 별도)</p>
+      <div class="tour-chips" id="tourChips">
+        <button class="tour-chip" type="button" data-from="11" data-to="12" data-mode="walk">을지로→무교 12분</button>
+        <button class="tour-chip" type="button" data-from="12" data-to="1" data-mode="walk">무교→광화문 8분</button>
+        <button class="tour-chip" type="button" data-from="1" data-to="2" data-mode="walk">광화문→공평 8분</button>
+        <button class="tour-chip" type="button" data-from="2" data-to="3" data-mode="walk">공평→종로센터 15분</button>
+        <button class="tour-chip is-direct" type="button" data-from="11" data-to="3" data-mode="walk">을지로→종로센터 17분</button>
+      </div>
+      <p class="tour-sub">성북·동대문 도보 <span>카카오맵 실측 2026-12-30</span></p>
+      <div class="tour-chips" id="tourChips2">
+        <button class="tour-chip" type="button" data-from="9" data-to="10" data-mode="walk">시립대→전농 10분</button>
+        <button class="tour-chip" type="button" data-from="5" data-to="6" data-mode="walk">성신여대→한성대 13분</button>
+        <button class="tour-chip" type="button" data-from="6" data-to="13" data-mode="walk">한성대→대학로 18분</button>
+      </div>
+      <p class="tour-total">성신여대→한성대→대학로 약 31분 · 2.0km · 구간 0.8 / 0.8 / 1.2km (체류시간 별도)</p>
+    </div>
+  </section>
+
+  <section class="finder" id="finder" aria-labelledby="findTitle">
+    <div class="sec-head">
+      <h2 id="findTitle">네이버 지도 앱 직결 길찾기</h2>
+      <span class="sec-count" id="routeSummary">📍 현재 위치 → 광화문점</span>
+    </div>
+    <div class="f-form">
+      <div class="f-top">
+        <div class="f-col f-col--from">
+          <div class="f-field f-field--from">
+            <label for="fromSel">출발</label>
+            <select id="fromSel" aria-label="출발지 선택">
+            <option value="__here__" selected>📍 현재 위치 (자동 조회)</option>
+            <option value="__custom__">✏️ 직접 입력 (주소·장소)</option>
+            <optgroup label="종로구 · 중구 (7)">
+            <option value="1">광화문점</option>
+            <option value="2">종로공평점</option>
+            <option value="3">종로센터</option>
+            <option value="11">을지로점</option>
+            <option value="12">무교점</option>
+            <option value="13">대학로점</option>
+            <option value="14">신당역점</option>
+            </optgroup>
+            <optgroup label="성북구 · 성동구 (4)">
+            <option value="4">길음역점</option>
+            <option value="5">성신여대점</option>
+            <option value="6">한성대점</option>
+            <option value="7">왕십리점</option>
+            </optgroup>
+            <optgroup label="동대문구 (3)">
+            <option value="8">경희대점</option>
+            <option value="9">시립대점</option>
+            <option value="10">전농점</option>
+            </optgroup>
+            </select>
+            <span class="f-caret" aria-hidden="true"></span>
+          </div>
+          <div class="f-custom" id="fromCustom" hidden>
+            <input class="f-cinput" id="fromCustomInput" type="search" enterkeyhint="search" autocomplete="off" maxlength="120" placeholder="예: 광나루역, 강남구 테헤란로 152" aria-label="출발지 직접 입력" />
+          </div>
+        </div>
+        <button class="f-swap" id="swapBtn" type="button" aria-label="출발·도착 바꾸기">⇅</button>
+        <div class="f-col f-col--to">
+          <div class="f-field f-field--to">
+            <label for="toSel">도착</label>
+            <select id="toSel" aria-label="도착지 선택">
+            <option value="__custom__">✏️ 직접 입력 (주소·장소)</option>
+            <optgroup label="종로구 · 중구 (7)">
+            <option value="1" selected>광화문점</option>
+            <option value="2">종로공평점</option>
+            <option value="3">종로센터</option>
+            <option value="11">을지로점</option>
+            <option value="12">무교점</option>
+            <option value="13">대학로점</option>
+            <option value="14">신당역점</option>
+            </optgroup>
+            <optgroup label="성북구 · 성동구 (4)">
+            <option value="4">길음역점</option>
+            <option value="5">성신여대점</option>
+            <option value="6">한성대점</option>
+            <option value="7">왕십리점</option>
+            </optgroup>
+            <optgroup label="동대문구 (3)">
+            <option value="8">경희대점</option>
+            <option value="9">시립대점</option>
+            <option value="10">전농점</option>
+            </optgroup>
+            </select>
+            <span class="f-caret" aria-hidden="true"></span>
+          </div>
+          <div class="f-custom" id="toCustom" hidden>
+            <input class="f-cinput" id="toCustomInput" type="search" enterkeyhint="search" autocomplete="off" maxlength="120" placeholder="예: 강남역, 잠실역, 강남구 테헤란로 152" aria-label="도착지 직접 입력" />
+          </div>
+        </div>
+      </div>
+      <div class="f-locbar" id="locBar">
+        <p class="f-locstat" id="locStatus" role="status">위치 권한 대기 중 · 바로 열면 네이버 지도 앱이 현재 위치를 잡아요</p>
+        <button class="f-reloc" id="locBtn" type="button" aria-label="현재 위치 다시 조회">📍 다시 조회</button>
+      </div>
+      <div class="f-eta" id="etaBadge" hidden>
+        <span class="f-eta-main" id="etaMain"></span>
+        <span class="f-eta-sub" id="etaSub"></span>
+      </div>
+      <div class="f-mode" id="modeSeg" data-active="transit" role="group" aria-label="이동 수단 선택">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" id="modeTransit" data-mode="transit" aria-pressed="true">🚌 대중교통</button>
+        <button type="button" id="modeWalk" data-mode="walk" aria-pressed="false">🚶 도보</button>
+      </div>
+      <div class="f-btns" id="fBtns">
+        <a class="f-go" id="navAppBtn" href="#" aria-label="네이버 지도 앱으로 길찾기">🗺️ 네이버 지도 앱으로 길찾기</a>
+        <a class="f-web" id="navWebBtn" href="#" target="_blank" rel="noopener">🌐 웹 네이버 지도로 열기</a>
+        <a class="f-kakao" id="navKakaoBtn" href="#" target="_blank" rel="noopener">🟡 카카오맵 보조 길찾기</a>
+      </div>
+      <p class="f-note" id="customNote" hidden>✏️ 직접 입력 주소는 네이버 지도 <b>검색</b>으로 열려요 — 앱에서 출발/도착만 한 번 선택해 주세요.</p>
+      <p class="f-note" id="gpsNote" hidden></p>
+      <p class="f-warn" id="routeWarn" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="recent" id="recent" hidden aria-labelledby="recentTitle">
+    <div class="recent-box">
+      <p class="recent-title" id="recentTitle">🕘 최근 이동 5건 · 누르면 다시 채워요</p>
+      <div class="recent-chips" id="recentChips"></div>
+    </div>
+  </section>
+
+  <section class="picker" id="picker" aria-labelledby="pickTitle">
+    <div class="sec-head">
+      <h2 id="pickTitle">매장 조회</h2>
+      <span class="sec-count">중앙팀 14곳</span>
+    </div>
+    <div class="p-form">
+      <div class="p-field">
+        <label for="storeSel">매장</label>
+        <select id="storeSel" aria-label="중앙팀 매장 선택 (14곳)">
+            <optgroup label="종로구 · 중구 (7)">
+            <option value="1">광화문점</option>
+            <option value="2">종로공평점</option>
+            <option value="3">종로센터</option>
+            <option value="11">을지로점</option>
+            <option value="12">무교점</option>
+            <option value="13">대학로점</option>
+            <option value="14">신당역점</option>
+            </optgroup>
+            <optgroup label="성북구 · 성동구 (4)">
+            <option value="4">길음역점</option>
+            <option value="5">성신여대점</option>
+            <option value="6">한성대점</option>
+            <option value="7">왕십리점</option>
+            </optgroup>
+            <optgroup label="동대문구 (3)">
+            <option value="8">경희대점</option>
+            <option value="9">시립대점</option>
+            <option value="10">전농점</option>
+            </optgroup>
+        </select>
+        <span class="p-caret" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="p-area" id="pickArea">
+      <article class="detail" id="pickDetail">
+        <div class="d-head">
+          <h3 class="d-name" id="dName">광화문점</h3>
+          <span class="s-zone" id="dZone">종로·중구</span>
+          <span class="p-role role-from" id="dRoleFrom" hidden>출발지</span>
+          <span class="p-role role-to" id="dRoleTo" hidden>도착지</span>
+        </div>
+        <a class="d-tel" id="dTel" href="tel:07074703625">070-7470-3625</a>
+        <div class="d-actions">
+          <a class="d-btn primary" id="dCall" href="tel:07074703625">전화 걸기</a>
+          <button class="d-btn" id="dCopyPhone" type="button">번호 복사</button>
+          <button class="d-btn" id="dCopyAddr" type="button">주소 복사</button>
+        </div>
+        <div class="d-route">
+          <button class="d-btn setfrom" id="dSetFrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="d-btn setto" id="dSetTo" type="button" aria-pressed="false">도착지로 설정</button>
+        </div>
+        <a class="d-mapapp" id="dMapApp" href="#" aria-label="네이버 지도 앱에서 위치 보기">🗺️ 네이버 지도 앱에서 위치 보기</a>
+        <div class="d-box"><span class="d-k">주소</span><p class="d-addr" id="dAddr">서울 종로구 종로 19 (종로1가,르메이에르종로타운1) 1층</p></div>
+        <div class="d-box"><span class="d-k">매장 위치</span><p class="d-loc" id="dLoc">종각역 1번 출구 광화문역 방향 240m(유니클로 건너편)</p></div>
+        <div class="copyfallback" id="copyFallback" hidden><p>아래 내용을 길게 눌러 복사하세요</p><textarea readonly id="copyFallbackArea"></textarea></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="info" aria-labelledby="infoTitle">
+    <details class="info-box" id="infoBox">
+      <summary id="infoTitle">📍 스팟·충전 거점<span class="sum-caret" aria-hidden="true"></span></summary>
+      <div class="info-body">
+        <p class="info-sub">거점(스팟) · 충전</p>
+        <div class="spot-list">
+          <div class="spot-item"><b>종각역 스타필드 에비뉴 (GS건설 빌딩 B1)</b><span>종각역 지하 직결 · 식당가·대기 공간 · 화장실 호텔급 (현장 답사 참고)</span></div>
+          <div class="spot-item"><b>시청~을지로4가 지하상가</b><span>우천·한파 시 지하 이동 동선 · 을지로 라인은 타 거점과 이동 호환성이 낮음</span></div>
+          <div class="spot-item"><b>충전 거점: 이디야 우선</b><span>충전 잘 됨 · 가격 비교적 낮음 / 스타벅스는 충전 불가</span></div>
+          <div class="spot-item"><b>이동 동선 변화 참고</b><span>동대문·대학로 중심 → 경희대·전농 (현장 답사 참고)</span></div>
+        </div>
+        <p class="info-note">※ 2026-12-30 현장 통화 기준 · 세부 사항은 현장 답사 참고(방문 전 확인)</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="stores" aria-labelledby="storesTitle">
+    <details class="all-list" id="allList">
+      <summary>
+        <h2 id="storesTitle">중앙팀 14곳 전체 목록<span class="sum-caret" aria-hidden="true"></span></h2>
+        <span class="sec-count">14곳 · 전화 · 출발/도착</span>
+      </summary>
+      <div class="storelist" id="storeList">
+      <article class="s-card" id="store-1" data-id="1" data-zone="junggu" data-name="광화문점">
+        <div class="s-top">
+          <h3 class="s-name">광화문점</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074703625" aria-label="광화문점 070-7470-3625 전화 걸기">070-7470-3625</a>
+        </div>
+        <p class="s-loc">종각역 1번 출구 광화문역 방향 240m(유니클로 건너편)</p>
+        <p class="s-addr">서울 종로구 종로 19 (종로1가,르메이에르종로타운1) 1층</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074703625">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-3625" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 종로구 종로 19 (종로1가,르메이에르종로타운1) 1층" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.570844&amp;lng=126.979924&amp;name=%EA%B4%91%ED%99%94%EB%AC%B8%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="광화문점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-2" data-id="2" data-zone="junggu" data-name="종로공평점">
+        <div class="s-top">
+          <h3 class="s-name">종로공평점</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074709408" aria-label="종로공평점 070-7470-9408 전화 걸기">070-7470-9408</a>
+        </div>
+        <p class="s-loc">종각역 2번 출구 방향 180m 94빌딩</p>
+        <p class="s-addr">서울 종로구 삼봉로 94 103호(공평동)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074709408">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-9408" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 종로구 삼봉로 94 103호(공평동)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.571838&amp;lng=126.982234&amp;name=%EC%A2%85%EB%A1%9C%EA%B3%B5%ED%8F%89%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="종로공평점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-3" data-id="3" data-zone="junggu" data-name="종로센터">
+        <div class="s-top">
+          <h3 class="s-name">종로센터</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074700152" aria-label="종로센터 070-7470-0152 전화 걸기">070-7470-0152</a>
+        </div>
+        <p class="s-loc">종로3가역 15번 출구 방향 100m 직진</p>
+        <p class="s-addr">서울 종로구 종로 110 (종로3가) 1층</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074700152">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-0152" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 종로구 종로 110 (종로3가) 1층" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.569976&amp;lng=126.989752&amp;name=%EC%A2%85%EB%A1%9C%EC%84%BC%ED%84%B0&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="종로센터 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-11" data-id="11" data-zone="junggu" data-name="을지로점">
+        <div class="s-top">
+          <h3 class="s-name">을지로점</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:023186011" aria-label="을지로점 02-318-6011 전화 걸기">02-318-6011</a>
+        </div>
+        <p class="s-loc">을지로입구역 5번 출구 하나은행 본점 맞은편</p>
+        <p class="s-addr">서울 중구 명동9길 31 (을지로2가,남우빌딩)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:023186011">전화 걸기</a>
+          <button class="act" type="button" data-copy="02-318-6011" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 중구 명동9길 31 (을지로2가,남우빌딩)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.565168&amp;lng=126.984096&amp;name=%EC%9D%84%EC%A7%80%EB%A1%9C%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="을지로점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-12" data-id="12" data-zone="junggu" data-name="무교점">
+        <div class="s-top">
+          <h3 class="s-name">무교점</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074703615" aria-label="무교점 070-7470-3615 전화 걸기">070-7470-3615</a>
+        </div>
+        <p class="s-loc">시청역 4번 출구 방향 직진 후 사거리 맥도날드 앞에서 횡단보도 건너 광화문 방면으로 직진</p>
+        <p class="s-addr">서울 중구 무교로 24, 1층 (무교동,임영빌딩)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074703615">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-3615" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 중구 무교로 24, 1층 (무교동,임영빌딩)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.568104&amp;lng=126.979478&amp;name=%EB%AC%B4%EA%B5%90%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="무교점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-13" data-id="13" data-zone="junggu" data-name="대학로점">
+        <div class="s-top">
+          <h3 class="s-name">대학로점</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074707700" aria-label="대학로점 070-7470-7700 전화 걸기">070-7470-7700</a>
+        </div>
+        <p class="s-loc">혜화역 4번 출구 앞</p>
+        <p class="s-addr">서울 종로구 대학로 141</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074707700">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-7700" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 종로구 대학로 141" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.583881&amp;lng=127.001346&amp;name=%EB%8C%80%ED%95%99%EB%A1%9C%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="대학로점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-14" data-id="14" data-zone="junggu" data-name="신당역점">
+        <div class="s-top">
+          <h3 class="s-name">신당역점</h3>
+          <span class="s-zone">종로·중구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074703745" aria-label="신당역점 070-7470-3745 전화 걸기">070-7470-3745</a>
+        </div>
+        <p class="s-loc">신당역 5번 출구 앞</p>
+        <p class="s-addr">서울 중구 퇴계로 406 (신당동)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074703745">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-3745" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 중구 퇴계로 406 (신당동)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.565206&amp;lng=127.016606&amp;name=%EC%8B%A0%EB%8B%B9%EC%97%AD%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="신당역점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-4" data-id="4" data-zone="seongbuk" data-name="길음역점">
+        <div class="s-top">
+          <h3 class="s-name">길음역점</h3>
+          <span class="s-zone">성북·성동구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074707888" aria-label="길음역점 070-7470-7888 전화 걸기">070-7470-7888</a>
+        </div>
+        <p class="s-loc">길음역 7번 출구 30m 직진 후 우회전 80m</p>
+        <p class="s-addr">서울 성북구 길음로 14, 1층(길음동,뉴타운)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074707888">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-7888" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 성북구 길음로 14, 1층(길음동,뉴타운)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.604449&amp;lng=127.023693&amp;name=%EA%B8%B8%EC%9D%8C%EC%97%AD%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="길음역점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-5" data-id="5" data-zone="seongbuk" data-name="성신여대점">
+        <div class="s-top">
+          <h3 class="s-name">성신여대점</h3>
+          <span class="s-zone">성북·성동구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074700190" aria-label="성신여대점 070-7470-0190 전화 걸기">070-7470-0190</a>
+        </div>
+        <p class="s-loc">성신여대입구역 4호선 6번 출구 방향 100m 직진</p>
+        <p class="s-addr">서울 성북구 아리랑로 10 (동선동4가,동신여관)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074700190">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-0190" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 성북구 아리랑로 10 (동선동4가,동신여관)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.593776&amp;lng=127.016442&amp;name=%EC%84%B1%EC%8B%A0%EC%97%AC%EB%8C%80%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="성신여대점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-6" data-id="6" data-zone="seongbuk" data-name="한성대점">
+        <div class="s-top">
+          <h3 class="s-name">한성대점</h3>
+          <span class="s-zone">성북·성동구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074701350" aria-label="한성대점 070-7470-1350 전화 걸기">070-7470-1350</a>
+        </div>
+        <p class="s-loc">한성대입구역 7번 출구 방향 280m 직진</p>
+        <p class="s-addr">서울 성북구 동소문로 33 (동소문동4가)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074701350">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-1350" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 성북구 동소문로 33 (동소문동4가)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.590147&amp;lng=127.009498&amp;name=%ED%95%9C%EC%84%B1%EB%8C%80%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="한성대점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-7" data-id="7" data-zone="seongbuk" data-name="왕십리점">
+        <div class="s-top">
+          <h3 class="s-name">왕십리점</h3>
+          <span class="s-zone">성북·성동구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074706350" aria-label="왕십리점 070-7470-6350 전화 걸기">070-7470-6350</a>
+        </div>
+        <p class="s-loc">왕십리역 1번 출구 방향 100m 직진</p>
+        <p class="s-addr">서울 성동구 왕십리로 322, 101호</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074706350">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-6350" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 성동구 왕십리로 322, 101호" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.562528&amp;lng=127.034057&amp;name=%EC%99%95%EC%8B%AD%EB%A6%AC%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="왕십리점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-8" data-id="8" data-zone="ddm" data-name="경희대점">
+        <div class="s-top">
+          <h3 class="s-name">경희대점</h3>
+          <span class="s-zone">동대문구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074701515" aria-label="경희대점 070-7470-1515 전화 걸기">070-7470-1515</a>
+        </div>
+        <p class="s-loc">회기역 1번 출구 경희대로 방향 (600m), 투썸플레이스 맞은편</p>
+        <p class="s-addr">서울 동대문구 경희대로 6-1 (회기동,경희문화사)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074701515">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-1515" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 동대문구 경희대로 6-1 (회기동,경희문화사)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.592158&amp;lng=127.052605&amp;name=%EA%B2%BD%ED%9D%AC%EB%8C%80%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="경희대점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-9" data-id="9" data-zone="ddm" data-name="시립대점">
+        <div class="s-top">
+          <h3 class="s-name">시립대점</h3>
+          <span class="s-zone">동대문구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074700375" aria-label="시립대점 070-7470-0375 전화 걸기">070-7470-0375</a>
+        </div>
+        <p class="s-loc">청량리역 3번 출구 서울시립대앞사거리 방향 (810m), 굴다리문구점 맞은편</p>
+        <p class="s-addr">서울 동대문구 전농로 214 (전농동)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074700375">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-0375" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 동대문구 전농로 214 (전농동)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.583244&amp;lng=127.053959&amp;name=%EC%8B%9C%EB%A6%BD%EB%8C%80%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="시립대점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      <article class="s-card" id="store-10" data-id="10" data-zone="ddm" data-name="전농점">
+        <div class="s-top">
+          <h3 class="s-name">전농점</h3>
+          <span class="s-zone">동대문구</span>
+          <span class="p-role role-from" hidden>출발지</span>
+          <span class="p-role role-to" hidden>도착지</span>
+          <a class="s-tel" href="tel:07074700383" aria-label="전농점 070-7470-0383 전화 걸기">070-7470-0383</a>
+        </div>
+        <p class="s-loc">전농동사거리 맥도날드 옆</p>
+        <p class="s-addr">서울 동대문구 사가정로13길 3 (전농동)</p>
+        <div class="s-actions">
+          <a class="act call" href="tel:07074700383">전화 걸기</a>
+          <button class="act" type="button" data-copy="070-7470-0383" data-toast="번호 복사됨">번호 복사</button>
+          <button class="act" type="button" data-copy="서울 동대문구 사가정로13길 3 (전농동)" data-toast="주소 복사됨">주소 복사</button>
+          <button class="act setfrom" type="button" aria-pressed="false">출발지로 설정</button>
+          <button class="act setto" type="button" aria-pressed="false">도착지로 설정</button>
+          <a class="act mapapp" href="nmap://place?lat=37.578117&amp;lng=127.057939&amp;name=%EC%A0%84%EB%86%8D%EC%A0%90&amp;appname=https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2" aria-label="전농점 네이버 지도 앱에서 위치 보기">앱 위치 보기</a>
+        </div>
+      </article>
+      </div>
+    </details>
+  </section>
+
+  <section class="guide" aria-labelledby="guideTitle">
+    <details class="guide-box" id="guideBox">
+      <summary id="guideTitle">📲 홈 화면 추가 안내<span class="sum-caret" aria-hidden="true"></span></summary>
+      <ol class="g-steps">
+        <li><b>주소 열기</b> — 폰 <b>Chrome</b> 또는 <b>삼성 인터넷</b> 주소창에 <code>https://alcalyon.github.io/psm-central14-route-v2/</code> 입력해 열기</li>
+        <li><b>메뉴 열기</b> — Chrome <b>⋮ › 홈 화면에 추가</b> (삼성 인터넷 <b>☰ › 현재 페이지 추가 › 홈 화면</b>)</li>
+        <li><b>추가</b> — 이름을 정해 홈 화면에 추가하면 아이콘 한 번으로 네이버 지도 직결 · <b>PWA 오프라인 지원</b>(한 번 열면 비행기·지하에서도 열림)</li>
+      </ol>
+      <p class="g-note">※ 이 페이지는 GitHub Pages(https) 고정 주소로 동작하며, 한 번 열면 서비스 워커가 캐시해 오프라인에서도 열립니다. 출발지는 열 때마다 현재 위치로 시작하고 도착지·매장 선택·이동수단·최근 이동은 이 기기에만 저장됩니다. 매장↔매장 소요 시간은 2026-12-24 14:00 출발 기준 실측 대중교통 예상(도보·대기·환승 포함)이고, 도보 모드·현재 위치·직접 입력 출발은 직선거리 기준 참고용 추정치입니다.</p>
+    </details>
+  </section>
+
+  <p class="foot">v2 · 매장 정보 출처: 경로 최적조회 2 · 중앙팀 14곳 · 네이버 지도 앱 스킴(nmap://) · 카카오맵 링크 공식 규격 사용 · 고정 주소 https://alcalyon.github.io/psm-central14-route-v2/</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = {"stores": [{"id": 1, "name": "광화문점", "phone": "070-7470-3625", "address": "서울 종로구 종로 19 (종로1가,르메이에르종로타운1) 1층", "location": "종각역 1번 출구 광화문역 방향 240m(유니클로 건너편)", "lat": 37.570844, "lng": 126.979924}, {"id": 2, "name": "종로공평점", "phone": "070-7470-9408", "address": "서울 종로구 삼봉로 94 103호(공평동)", "location": "종각역 2번 출구 방향 180m 94빌딩", "lat": 37.571838, "lng": 126.982234}, {"id": 3, "name": "종로센터", "phone": "070-7470-0152", "address": "서울 종로구 종로 110 (종로3가) 1층", "location": "종로3가역 15번 출구 방향 100m 직진", "lat": 37.569976, "lng": 126.989752}, {"id": 4, "name": "길음역점", "phone": "070-7470-7888", "address": "서울 성북구 길음로 14, 1층(길음동,뉴타운)", "location": "길음역 7번 출구 30m 직진 후 우회전 80m", "lat": 37.604449, "lng": 127.023693}, {"id": 5, "name": "성신여대점", "phone": "070-7470-0190", "address": "서울 성북구 아리랑로 10 (동선동4가,동신여관)", "location": "성신여대입구역 4호선 6번 출구 방향 100m 직진", "lat": 37.593776, "lng": 127.016442}, {"id": 6, "name": "한성대점", "phone": "070-7470-1350", "address": "서울 성북구 동소문로 33 (동소문동4가)", "location": "한성대입구역 7번 출구 방향 280m 직진", "lat": 37.590147, "lng": 127.009498}, {"id": 7, "name": "왕십리점", "phone": "070-7470-6350", "address": "서울 성동구 왕십리로 322, 101호", "location": "왕십리역 1번 출구 방향 100m 직진", "lat": 37.562528, "lng": 127.034057}, {"id": 8, "name": "경희대점", "phone": "070-7470-1515", "address": "서울 동대문구 경희대로 6-1 (회기동,경희문화사)", "location": "회기역 1번 출구 경희대로 방향 (600m), 투썸플레이스 맞은편", "lat": 37.592158, "lng": 127.052605}, {"id": 9, "name": "시립대점", "phone": "070-7470-0375", "address": "서울 동대문구 전농로 214 (전농동)", "location": "청량리역 3번 출구 서울시립대앞사거리 방향 (810m), 굴다리문구점 맞은편", "lat": 37.583244, "lng": 127.053959}, {"id": 10, "name": "전농점", "phone": "070-7470-0383", "address": "서울 동대문구 사가정로13길 3 (전농동)", "location": "전농동사거리 맥도날드 옆", "lat": 37.578117, "lng": 127.057939}, {"id": 11, "name": "을지로점", "phone": "02-318-6011", "address": "서울 중구 명동9길 31 (을지로2가,남우빌딩)", "location": "을지로입구역 5번 출구 하나은행 본점 맞은편", "lat": 37.565168, "lng": 126.984096}, {"id": 12, "name": "무교점", "phone": "070-7470-3615", "address": "서울 중구 무교로 24, 1층 (무교동,임영빌딩)", "location": "시청역 4번 출구 방향 직진 후 사거리 맥도날드 앞에서 횡단보도 건너 광화문 방면으로 직진", "lat": 37.568104, "lng": 126.979478}, {"id": 13, "name": "대학로점", "phone": "070-7470-7700", "address": "서울 종로구 대학로 141", "location": "혜화역 4번 출구 앞", "lat": 37.583881, "lng": 127.001346}, {"id": 14, "name": "신당역점", "phone": "070-7470-3745", "address": "서울 중구 퇴계로 406 (신당동)", "location": "신당역 5번 출구 앞", "lat": 37.565206, "lng": 127.016606}]};
+  var ZONES = [{"key": "junggu", "label": "종로구 · 중구", "short": "종로·중구", "names": ["광화문점", "종로공평점", "종로센터", "을지로점", "무교점", "대학로점", "신당역점"]}, {"key": "seongbuk", "label": "성북구 · 성동구", "short": "성북·성동구", "names": ["길음역점", "성신여대점", "한성대점", "왕십리점"]}, {"key": "ddm", "label": "동대문구", "short": "동대문구", "names": ["경희대점", "시립대점", "전농점"]}];
+  var APPNAME = 'https%3A%2F%2Falcalyon.github.io%2Fpsm-central14-route-v2';
+  var MODE_TRANSIT = 'transit', MODE_WALK = 'walk';
+  var NAVER_SCHEME = { transit: 'public', walk: 'walk' };
+  var NAVER_WEB = { transit: 'transit', walk: 'walk' };
+  var KAKAO_MODE = { transit: 'traffic', walk: 'walk' };
+  function cleanLabel(v) {
+    return String(v == null ? '' : v).replace(/%26/gi, '').replace(/&/g, '').replace(/\s+/g, ' ').trim();
+  }
+  var CUSTOM = '__custom__';
+  var HERE = '__here__';
+  var LOC_FRESH_MS = 120000;
+  /* 2026-12-24 14:00 출발 기준 실측 — 중앙팀 14곳 × 13곳 = 182개 조합 전체 (Google Maps 대중교통, 도보·대기·환승 포함)
+     work/central14_182_measured.json → {t: 소요 분, s: 간단 경로 요약} */
+  var MEASURED = {"1":{"2":{"t":8,"s":"버스 273 · 1정거장"},"3":{"t":5,"s":"버스 270 · 2정거장"},"4":{"t":21,"s":"버스 160 · 13정거장"},"5":{"t":17,"s":"버스 160 · 11정거장"},"6":{"t":17,"s":"버스 273 · 10정거장"},"7":{"t":18,"s":"버스 6002 → 버스 421 (환승 1회)"},"8":{"t":30,"s":"버스 273 · 22정거장"},"9":{"t":23,"s":"버스 720 · 16정거장"},"10":{"t":26,"s":"버스 720 · 17정거장"},"11":{"t":9,"s":"버스 501 · 4정거장"},"12":{"t":8,"s":"버스 160 · 1정거장"},"13":{"t":13,"s":"버스 273 · 9정거장"},"14":{"t":17,"s":"버스 7212 → 버스 2014 (환승 1회)"}},"2":{"1":{"t":5,"s":"버스 1020 · 1정거장"},"3":{"t":7,"s":"버스 6002 · 2정거장"},"4":{"t":22,"s":"버스 160 · 13정거장"},"5":{"t":15,"s":"버스 162 · 10정거장"},"6":{"t":15,"s":"버스 162 · 9정거장"},"7":{"t":21,"s":"버스 6002 → 버스 421 (환승 1회)"},"8":{"t":29,"s":"버스 201 · 17정거장"},"9":{"t":25,"s":"버스 720 · 16정거장"},"10":{"t":27,"s":"버스 720 · 17정거장"},"11":{"t":8,"s":"버스 151 · 2정거장"},"12":{"t":8,"s":"버스 162 · 1정거장"},"13":{"t":12,"s":"버스 162 · 8정거장"},"14":{"t":18,"s":"버스 7212 → 버스 2014 (환승 1회)"}},"3":{"1":{"t":6,"s":"버스 7212 · 2정거장"},"2":{"t":6,"s":"버스 7212 · 2정거장"},"4":{"t":18,"s":"버스 160 · 11정거장"},"5":{"t":15,"s":"버스 160 · 9정거장"},"6":{"t":13,"s":"버스 160 · 8정거장"},"7":{"t":17,"s":"버스 7212 → 버스 2014 (환승 1회)"},"8":{"t":27,"s":"버스 273 · 20정거장"},"9":{"t":20,"s":"버스 720 · 14정거장"},"10":{"t":23,"s":"버스 720 · 15정거장"},"11":{"t":8,"s":"버스 262 · 3정거장"},"12":{"t":8,"s":"버스 7212 · 2정거장"},"13":{"t":9,"s":"버스 160 · 7정거장"},"14":{"t":13,"s":"버스 7212 → 버스 2014 (환승 1회)"}},"4":{"1":{"t":20,"s":"버스 150 · 11정거장"},"2":{"t":19,"s":"버스 151 · 9정거장"},"3":{"t":17,"s":"버스 150 · 9정거장"},"5":{"t":8,"s":"버스 100 · 2정거장"},"6":{"t":8,"s":"버스 100 · 3정거장"},"7":{"t":24,"s":"버스 1213 → 버스 141 (환승 1회)"},"8":{"t":21,"s":"버스 7211 → 버스 273 (환승 1회)"},"9":{"t":19,"s":"버스 1213 → 버스 1227 (환승 1회)"},"10":{"t":21,"s":"버스 1213 → 버스 1227 (환승 1회)"},"11":{"t":24,"s":"버스 100 · 12정거장"},"12":{"t":23,"s":"버스 150 · 11정거장"},"13":{"t":11,"s":"버스 109 · 4정거장"},"14":{"t":20,"s":"버스 142 · 9정거장"}},"5":{"1":{"t":18,"s":"버스 150 · 9정거장"},"2":{"t":18,"s":"버스 172 · 7정거장"},"3":{"t":15,"s":"버스 150 · 7정거장"},"4":{"t":8,"s":"버스 171 · 2정거장"},"6":{"t":6,"s":"버스 710 · 1정거장"},"7":{"t":23,"s":"버스 142 → 버스 2013 (환승 1회)"},"8":{"t":20,"s":"버스 273 · 10정거장"},"9":{"t":24,"s":"버스 272 · 10정거장"},"10":{"t":27,"s":"버스 272 → 버스 3220 (환승 1회)"},"11":{"t":22,"s":"버스 100 · 10정거장"},"12":{"t":21,"s":"버스 150 · 9정거장"},"13":{"t":9,"s":"버스 109 · 2정거장"},"14":{"t":18,"s":"버스 142 · 7정거장"}},"6":{"1":{"t":14,"s":"버스 160 · 8정거장"},"2":{"t":14,"s":"버스 160 · 8정거장"},"3":{"t":10,"s":"버스 160 · 6정거장"},"4":{"t":10,"s":"버스 160 · 3정거장"},"5":{"t":5,"s":"버스 162 · 1정거장"},"7":{"t":23,"s":"버스 272 → 버스 141 (환승 1회)"},"8":{"t":18,"s":"버스 273 · 12정거장"},"9":{"t":19,"s":"버스 273 → 버스 1227 (환승 1회)"},"10":{"t":21,"s":"버스 273 → 버스 1227 (환승 1회)"},"11":{"t":17,"s":"버스 151 · 8정거장"},"12":{"t":16,"s":"버스 160 · 8정거장"},"13":{"t":4,"s":"버스 273 · 1정거장"},"14":{"t":22,"s":"버스 140 → 버스 421 (환승 1회)"}},"7":{"1":{"t":26,"s":"5호선 · 7정거장"},"2":{"t":23,"s":"버스 2014 → 버스 271 (환승 1회)"},"3":{"t":19,"s":"버스 2014 → 버스 271 (환승 1회)"},"4":{"t":24,"s":"버스 110B · 12정거장"},"5":{"t":24,"s":"버스 463 → 버스 100 (환승 1회)"},"6":{"t":18,"s":"버스 302 → 버스 421 → 버스 272 (환승 2회)"},"8":{"t":20,"s":"버스 148 → 버스 3216 (환승 1회)"},"9":{"t":16,"s":"버스 2013 → 버스 121 (환승 1회)"},"10":{"t":16,"s":"버스 2013 · 12정거장"},"11":{"t":21,"s":"2호선 · 6정거장"},"12":{"t":24,"s":"2호선 · 6정거장"},"13":{"t":19,"s":"버스 463 → 버스 100 (환승 1회)"},"14":{"t":9,"s":"버스 2014 · 4정거장"}},"8":{"1":{"t":31,"s":"버스 273 · 21정거장"},"2":{"t":31,"s":"버스 273 · 21정거장"},"3":{"t":23,"s":"버스 201 · 16정거장"},"4":{"t":20,"s":"버스 273 → 버스 7211 (환승 1회)"},"5":{"t":20,"s":"버스 273 · 11정거장"},"6":{"t":16,"s":"버스 273 · 12정거장"},"7":{"t":23,"s":"버스 147 → 버스 2014 (환승 1회)"},"9":{"t":13,"s":"버스 3216 · 11정거장"},"10":{"t":16,"s":"버스 3216 · 12정거장"},"11":{"t":30,"s":"버스 201 · 18정거장"},"12":{"t":30,"s":"버스 201 · 18정거장"},"13":{"t":19,"s":"버스 273 · 13정거장"},"14":{"t":24,"s":"버스 201 → 버스 421 (환승 1회)"}},"9":{"1":{"t":24,"s":"버스 720 · 15정거장"},"2":{"t":24,"s":"버스 720 · 15정거장"},"3":{"t":20,"s":"버스 720 · 13정거장"},"4":{"t":21,"s":"버스 420 → 버스 1213 (환승 1회)"},"5":{"t":22,"s":"버스 2230 → 버스 2115 (환승 1회)"},"6":{"t":19,"s":"버스 2230 → 버스 272 (환승 1회)"},"7":{"t":15,"s":"버스 420 → 버스 421 (환승 1회)"},"8":{"t":15,"s":"버스 3216 · 14정거장"},"10":{"t":5,"s":"버스 1227 · 1정거장"},"11":{"t":28,"s":"버스 420 → 버스 261 (환승 1회)"},"12":{"t":26,"s":"버스 720 · 15정거장"},"13":{"t":24,"s":"버스 420 → 버스 2112 (환승 1회)"},"14":{"t":18,"s":"버스 420 → 버스 421 (환승 1회)"}},"10":{"1":{"t":27,"s":"버스 720 · 16정거장"},"2":{"t":27,"s":"버스 720 · 16정거장"},"3":{"t":23,"s":"버스 720 · 14정거장"},"4":{"t":25,"s":"버스 121 · 15정거장"},"5":{"t":22,"s":"버스 2233 → 버스 2115 (환승 1회)"},"6":{"t":26,"s":"버스 420 → 버스 272 (환승 1회)"},"7":{"t":16,"s":"버스 2013 · 13정거장"},"8":{"t":18,"s":"버스 3216 · 15정거장"},"9":{"t":4,"s":"버스 3216 · 1정거장"},"11":{"t":29,"s":"버스 720 → 버스 262 (환승 1회)"},"12":{"t":29,"s":"버스 720 · 16정거장"},"13":{"t":27,"s":"버스 720 → 버스 160 (환승 1회)"},"14":{"t":22,"s":"버스 2013 · 17정거장"}},"11":{"1":{"t":11,"s":"버스 741 · 3정거장"},"2":{"t":9,"s":"버스 704 · 1정거장"},"3":{"t":9,"s":"버스 140 · 1정거장"},"4":{"t":24,"s":"버스 140 · 12정거장"},"5":{"t":21,"s":"버스 162 · 12정거장"},"6":{"t":19,"s":"버스 140 · 9정거장"},"7":{"t":19,"s":"버스 105 → 버스 2012 (환승 1회)"},"8":{"t":27,"s":"버스 261 → 버스 201 (환승 1회)"},"9":{"t":26,"s":"버스 105 · 14정거장"},"10":{"t":27,"s":"버스 105 → 버스 720 (환승 1회)"},"12":{"t":10,"s":"버스 472 · 1정거장"},"13":{"t":16,"s":"버스 140 · 8정거장"},"14":{"t":13,"s":"버스 202 · 7정거장"}},"12":{"1":{"t":7,"s":"버스 101 · 1정거장"},"2":{"t":8,"s":"버스 101 · 1정거장"},"3":{"t":8,"s":"버스 101 · 3정거장"},"4":{"t":25,"s":"버스 143 · 12정거장"},"5":{"t":19,"s":"버스 162 · 11정거장"},"6":{"t":19,"s":"버스 143 · 9정거장"},"7":{"t":23,"s":"버스 7212 → 버스 2014 (환승 1회)"},"8":{"t":33,"s":"버스 273 · 22정거장"},"9":{"t":26,"s":"버스 720 · 16정거장"},"10":{"t":28,"s":"버스 720 · 17정거장"},"11":{"t":9,"s":"버스 705 · 1정거장"},"13":{"t":16,"s":"버스 143 · 8정거장"},"14":{"t":19,"s":"2호선 · 4정거장"}},"13":{"1":{"t":11,"s":"버스 601 · 7정거장"},"2":{"t":11,"s":"버스 601 · 7정거장"},"3":{"t":7,"s":"버스 601 · 5정거장"},"4":{"t":12,"s":"버스 143 · 4정거장"},"5":{"t":6,"s":"버스 162 · 2정거장"},"6":{"t":6,"s":"버스 143 · 1정거장"},"7":{"t":25,"s":"버스 2112 → 버스 2015 (환승 1회)"},"8":{"t":20,"s":"버스 273 · 13정거장"},"9":{"t":26,"s":"버스 272 · 13정거장"},"10":{"t":25,"s":"버스 2112 → 버스 420 (환승 1회)"},"11":{"t":17,"s":"버스 151 · 6정거장"},"12":{"t":13,"s":"버스 601 · 7정거장"},"14":{"t":21,"s":"버스 273 → 버스 142 (환승 1회)"}},"14":{"1":{"t":19,"s":"6호선 → 5호선 (환승 1회)"},"2":{"t":20,"s":"버스 421 → 버스 162 (환승 1회)"},"3":{"t":15,"s":"버스 2012 → 버스 7212 (환승 1회)"},"4":{"t":21,"s":"버스 142 · 9정거장"},"5":{"t":17,"s":"버스 142 · 7정거장"},"6":{"t":18,"s":"버스 421 → 버스 272 (환승 1회)"},"7":{"t":9,"s":"버스 2014 · 6정거장"},"8":{"t":25,"s":"버스 147 · 12정거장"},"9":{"t":22,"s":"버스 202 · 12정거장"},"10":{"t":23,"s":"버스 2015 · 15정거장"},"11":{"t":16,"s":"2호선 · 4정거장"},"12":{"t":19,"s":"2호선 · 4정거장"},"13":{"t":15,"s":"버스 2014 → 버스 104 (환승 1회)"}}};
+  var loc = { status: 'idle', lat: null, lng: null, ts: 0, reason: '' };
+  var K = {
+    from: 'cjung14.v2.from', to: 'cjung14.v2.to',
+    fromText: 'cjung14.v2.fromText', toText: 'cjung14.v2.toText',
+    store: 'cjung14.v2.store', mode: 'cjung14.v2.mode', recent: 'cjung14.v2.recent'
+  };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var byId = {};
+  var zoneById = {};
+  DATA.stores.forEach(function (s) {
+    byId[String(s.id)] = s;
+    ZONES.forEach(function (z) { if (z.names.indexOf(s.name) >= 0) zoneById[String(s.id)] = z; });
+  });
+
+  function store(id) { return byId[String(id)] || null; }
+  function zoneShort(id) { var z = zoneById[String(id)]; return z ? z.short : ''; }
+  function digits(p) { return String(p).replace(/[^0-9+]/g, ''); }
+  function enc(v) { return encodeURIComponent(v); }
+  function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---- toast (alert/confirm 사용 안 함) ---- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- copy ---- */
+  function legacyCopy(text) {
+    var ok = false;
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.fontSize = '16px';
+    document.body.appendChild(ta);
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function hideFallback() { var fb = $('#copyFallback'); if (fb) fb.hidden = true; }
+  function showFallback(text) {
+    var fb = $('#copyFallback'), ta = $('#copyFallbackArea');
+    if (!fb || !ta) { toast('복사가 안 돼요 — 길게 눌러 직접 복사해 주세요'); return; }
+    fb.hidden = false; ta.value = text;
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+    toast('아래 칸을 길게 눌러 복사하세요');
+  }
+  function copyText(text, okMsg) {
+    if (legacyCopy(text)) { hideFallback(); toast(okMsg || '복사됨'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { hideFallback(); toast(okMsg || '복사됨'); }, function () { showFallback(text); });
+      return;
+    }
+    showFallback(text);
+  }
+
+  /* ---- state ---- */
+  var state = { from: HERE, to: '1', fromText: '', toText: '', mode: MODE_TRANSIT }; /* 기본: 현재 위치 → 광화문점 · 대중교통 */
+  var picked = '1';
+  var links = { app: '', web: '', kakao: '', reason: '', custom: false };
+  var recent = [];
+
+  function loadState() {
+    var t = lsGet(K.to), p = lsGet(K.store), md = lsGet(K.mode);
+    /* 출발지는 열 때마다 현재 위치로 시작 (이전에 골라 둔 출발지 저장값은 쓰지 않음) */
+    state.from = HERE;
+    if (t === CUSTOM || byId[t]) state.to = t;
+    state.fromText = lsGet(K.fromText) || '';
+    state.toText = lsGet(K.toText) || '';
+    if (md === MODE_WALK || md === MODE_TRANSIT) state.mode = md;
+    if (p && byId[p]) picked = String(p);
+  }
+  function saveState() {
+    lsSet(K.from, state.from); lsSet(K.to, state.to);
+    lsSet(K.fromText, state.fromText); lsSet(K.toText, state.toText);
+    lsSet(K.store, picked); lsSet(K.mode, state.mode);
+  }
+  function endLabel(which) {
+    var sel = state[which];
+    if (sel === HERE) return '📍 현재 위치';
+    if (sel === CUSTOM) {
+      var tx = (which === 'from' ? state.fromText : state.toText).trim();
+      return tx || '직접 입력';
+    }
+    var s = store(sel);
+    return s ? s.name : '';
+  }
+
+  /* ---- 현재 위치 (GPS) ---- */
+  function geoReason(err) {
+    var code = err && err.code;
+    if (code === 1) return '위치 권한 거부됨';
+    if (code === 2) return '위치 정보를 받지 못함';
+    if (code === 3) return '위치 조회 시간 초과';
+    return '위치 확인 실패';
+  }
+  function geoFail(err) {
+    loc.status = 'fail'; loc.ts = Date.now(); loc.reason = geoReason(err); syncForm();
+  }
+  function requestLocation(force) {
+    if (loc.status === 'pending') return;
+    if (!force && loc.status === 'ok' && (Date.now() - loc.ts) < LOC_FRESH_MS) return;
+    loc.status = 'pending'; loc.lat = null; loc.lng = null; loc.reason = '';
+    syncForm();
+    if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+      geoFail({ code: 2 }); return;
+    }
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        loc.status = 'ok';
+        loc.lat = Math.round(pos.coords.latitude * 1e6) / 1e6;
+        loc.lng = Math.round(pos.coords.longitude * 1e6) / 1e6;
+        loc.ts = Date.now(); loc.reason = '';
+        syncForm();
+      }, function (err) {
+        geoFail(err);
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    } catch (e) {
+      geoFail(null);
+    }
+  }
+  function syncLocBar() {
+    var bar = $('#locBar'), st = $('#locStatus');
+    if (!bar || !st) return;
+    var here = state.from === HERE;
+    bar.hidden = !here;
+    bar.classList.toggle('is-ok', here && loc.status === 'ok');
+    if (!here) return;
+    if (loc.status === 'ok') {
+      st.textContent = '현재 위치 확인됨 (' + loc.lat.toFixed(4) + ', ' + loc.lng.toFixed(4) + ')';
+    } else if (loc.status === 'pending') {
+      st.textContent = '현재 위치 조회 중… · 권한 허용 전에도 바로 열면 앱이 현재 위치를 잡아요';
+    } else if (loc.status === 'fail') {
+      st.textContent = '📍 ' + (loc.reason || '위치 확인 실패') + ' · 앱 버튼은 앱이 현재 위치를 직접 잡고, 웹·카카오는 매장 검색으로 열려요';
+    } else {
+      st.textContent = '위치 권한 대기 중 · 바로 열면 네이버 지도 앱이 현재 위치를 잡아요';
+    }
+  }
+
+  /* ---- 거리·예상 소요 시간 (직선거리 기준 참고값 · 실시간 아님) ---- */
+  function haversineKm(aLat, aLng, bLat, bLng) {
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (bLat - aLat) * rad, dLng = (bLng - aLng) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function estimateRange(km) {
+    /* 도보·대기 약 8분 + 직선거리 × 2.3~3.4분/km (2026-12-22 을지로점 출발 실측 13건으로 보정) */
+    var lo = Math.max(5, Math.round(8 + 2.3 * km));
+    var hi = Math.max(lo + 3, Math.round(8 + 3.4 * km));
+    return [lo, hi];
+  }
+  function fmtKm(km) { return (Math.round(km * 10) / 10) + 'km'; }
+  var ETA_SUB = '*참고용 직선거리 추정치(도보·대기 포함) · 정확한 실시간 소요 시간은 네이버 지도 앱에서 확인';
+  var ETA_WALK_SUB = '*참고용 직선거리 도보 추정치(4.5km/h·우회 1.25배) · 정확한 시간은 네이버 지도 앱에서 확인';
+  function walkMins(km) { return Math.max(1, Math.round(km * 1.25 / 4.5 * 60)); }
+  function etaIcon(s) { return s.indexOf('도보') === 0 ? '🚶' : (s.indexOf('버스') < 0 && s.indexOf('호선') >= 0 ? '🚇' : '🚌'); }
+  function computeEta() {
+    var out = { show: false, wait: false, main: '', sub: '' };
+    var fromHere = state.from === HERE;
+    var isWalk = state.mode === MODE_WALK;
+    var toStore = store(state.to);
+    if (!toStore) return out; /* 도착지가 직접 입력이면 거리 계산 안 함 */
+    if (fromHere) {
+      out.show = true;
+      if (loc.status === 'ok' && loc.lat != null && loc.lng != null) {
+        var km = haversineKm(loc.lat, loc.lng, toStore.lat, toStore.lng);
+        if (isWalk) {
+          out.main = '📏 직선거리 약 ' + fmtKm(km) + ' · 🚶 도보 참고 약 ' + walkMins(km) + '분';
+          out.sub = ETA_WALK_SUB;
+        } else {
+          var r = estimateRange(km);
+          out.main = '📏 직선거리 약 ' + fmtKm(km) + ' · 참고 추정 약 ' + r[0] + '~' + r[1] + '분';
+          out.sub = ETA_SUB;
+        }
+      } else {
+        out.wait = true;
+        out.main = '📍 위치 확인 후 거리·예상 시간 표시';
+        out.sub = '*현재 위치를 확인하면 참고용 직선거리 추정치가 표시돼요';
+      }
+      return out;
+    }
+    var fromStore = store(state.from);
+    if (!fromStore || fromStore.id === toStore.id) return out;
+    var km2 = haversineKm(fromStore.lat, fromStore.lng, toStore.lat, toStore.lng);
+    var m = MEASURED[String(fromStore.id)] && MEASURED[String(fromStore.id)][String(toStore.id)];
+    out.show = true;
+    if (isWalk) {
+      out.main = '📏 직선거리 약 ' + fmtKm(km2) + ' · 🚶 도보 참고 약 ' + walkMins(km2) + '분';
+      out.sub = ETA_WALK_SUB;
+    } else if (m) {
+      out.main = '📏 직선거리 약 ' + fmtKm(km2) + ' · 실측 예상 약 ' + m.t + '분 (2026-12-24 기준)';
+      out.sub = etaIcon(m.s) + ' ' + m.s + ' · 도보·대기·환승 포함 · 실시간은 네이버 지도 앱에서 확인';
+    } else {
+      var r2 = estimateRange(km2);
+      out.main = '📏 직선거리 약 ' + fmtKm(km2) + ' · 참고 추정 약 ' + r2[0] + '~' + r2[1] + '분';
+      out.sub = ETA_SUB;
+    }
+    return out;
+  }
+  function syncEta() {
+    var box = $('#etaBadge'), main = $('#etaMain'), sub = $('#etaSub');
+    if (!box || !main || !sub) return;
+    var e = computeEta();
+    box.hidden = !e.show;
+    box.classList.toggle('is-wait', !!e.wait);
+    if (e.show) { main.textContent = e.main; sub.textContent = e.sub; }
+  }
+
+  /* ---- 길찾기 링크 계산 ----
+     현재 위치→매장: GPS 확인 시 slat/slng/sname=현재 위치, 미확인 시 slat/slng 생략(네이버 지도 앱이 자체 현재 위치 사용)
+     매장↔매장: nmap://route/public 공식 스킴(대중교통)
+     직접 입력 포함: 공식 스킴은 도착 좌표(dlat/dlng)가 필수이고 이름·주소만으로는 길찾기를 지원하지 않으므로
+                     nmap://search(통합 검색)로 주소를 열고, 앱에서 출발/도착만 한 번 선택 */
+  function computeLinks() {
+    var fromHere = state.from === HERE;
+    var fromCustom = state.from === CUSTOM;
+    var toCustom = state.to === CUSTOM;
+    var fText = state.fromText.trim(), tText = state.toText.trim();
+    var mode = state.mode === MODE_WALK ? MODE_WALK : MODE_TRANSIT;
+    var app = '', web = '', kakao = '', reason = '', custom = fromCustom || toCustom;
+    var gpsOk = loc.status === 'ok' && loc.lat != null && loc.lng != null;
+    var gpsFallback = false;
+    if (!custom) {
+      var b = store(state.to);
+      var a = fromHere ? null : store(state.from);
+      if (!b || (!fromHere && !a)) {
+        reason = '출발지·도착지를 선택해 주세요.';
+      } else if (!fromHere && a.id === b.id) {
+        reason = '출발지와 도착지가 같은 매장이에요. 한쪽을 바꿔 주세요.';
+      } else {
+        var bn = cleanLabel(b.name), an = a ? cleanLabel(a.name) : '';
+        var scheme = NAVER_SCHEME[mode], webPath = NAVER_WEB[mode], kmode = KAKAO_MODE[mode];
+        if (fromHere) {
+          var dq = 'dlat=' + b.lat + '&dlng=' + b.lng + '&dname=' + enc(bn) + '&appname=' + APPNAME;
+          if (gpsOk) {
+            app = 'nmap://route/' + scheme + '?slat=' + loc.lat + '&slng=' + loc.lng + '&sname=' + enc('현재 위치') + '&' + dq;
+            web = 'https://map.naver.com/p/directions/' + loc.lng + ',' + loc.lat + ',' + enc('현재 위치') + ',/' +
+                  b.lng + ',' + b.lat + ',' + enc(bn) + ',/-/' + webPath;
+            kakao = 'https://map.kakao.com/link/by/' + kmode + '/' + enc('현재 위치') + ',' + loc.lat + ',' + loc.lng + '/' +
+                    enc(bn) + ',' + b.lat + ',' + b.lng;
+          } else {
+            gpsFallback = true;
+            app = 'nmap://route/' + scheme + '?' + dq;
+            web = 'https://map.naver.com/p/search/' + enc(bn);
+            kakao = 'https://map.kakao.com/link/to/' + enc(bn) + ',' + b.lat + ',' + b.lng;
+          }
+        } else {
+          app = 'nmap://route/' + scheme + '?slat=' + a.lat + '&slng=' + a.lng + '&sname=' + enc(an) +
+                '&dlat=' + b.lat + '&dlng=' + b.lng + '&dname=' + enc(bn) + '&appname=' + APPNAME;
+          web = 'https://map.naver.com/p/directions/' + a.lng + ',' + a.lat + ',' + enc(an) + ',/' +
+                b.lng + ',' + b.lat + ',' + enc(bn) + ',/-/' + webPath;
+          kakao = 'https://map.kakao.com/link/by/' + kmode + '/' + enc(an) + ',' + a.lat + ',' + a.lng + '/' +
+                  enc(bn) + ',' + b.lat + ',' + b.lng;
+        }
+      }
+    } else {
+      if (fromCustom && !fText) reason = '출발지 주소·장소를 직접 입력해 주세요.';
+      else if (toCustom && !tText) reason = '도착지 주소·장소를 직접 입력해 주세요.';
+      else {
+        var q = cleanLabel((toCustom && tText) ? tText : fText);
+        app = 'nmap://search?query=' + enc(q) + '&appname=' + APPNAME;
+        web = 'https://map.naver.com/p/search/' + enc(q);
+        kakao = 'https://map.kakao.com/link/search/' + enc(q);
+      }
+    }
+    links = { app: app, web: web, kakao: kakao, reason: reason, custom: custom, here: fromHere, mode: mode, gpsFallback: gpsFallback };
+  }
+
+  function syncForm() {
+    var fromSel = $('#fromSel'), toSel = $('#toSel');
+    if (fromSel.value !== state.from) fromSel.value = state.from;
+    if (toSel.value !== state.to) toSel.value = state.to;
+    $('#fromCustom').hidden = state.from !== CUSTOM;
+    $('#toCustom').hidden = state.to !== CUSTOM;
+    var fi = $('#fromCustomInput'), ti = $('#toCustomInput');
+    if (fi.value !== state.fromText) fi.value = state.fromText;
+    if (ti.value !== state.toText) ti.value = state.toText;
+
+    computeLinks();
+    var appBtn = $('#navAppBtn'), webBtn = $('#navWebBtn'), kakaoBtn = $('#navKakaoBtn');
+    var modeLabel = links.mode === MODE_WALK ? '도보' : '대중교통';
+    appBtn.textContent = links.custom ? '🗺️ 네이버 지도 앱에서 검색으로 열기' : ('🗺️ 네이버 지도 앱으로 ' + modeLabel + ' 길찾기');
+    appBtn.setAttribute('aria-label', links.custom ? '네이버 지도 앱에서 검색으로 열기' : ('네이버 지도 앱으로 ' + modeLabel + ' 길찾기'));
+    webBtn.textContent = links.custom ? '🌐 웹 네이버 지도 검색으로 열기' : ('🌐 웹 네이버 지도로 ' + modeLabel + ' 길찾기');
+    webBtn.setAttribute('aria-label', links.custom ? '웹 네이버 지도 검색으로 열기' : ('웹 네이버 지도로 ' + modeLabel + ' 길찾기'));
+    kakaoBtn.textContent = links.custom ? '🟡 카카오맵에서 검색으로 열기' : '🟡 카카오맵 보조 길찾기';
+    if (links.reason) {
+      appBtn.setAttribute('href', '#'); webBtn.setAttribute('href', '#'); kakaoBtn.setAttribute('href', '#');
+      appBtn.classList.add('is-off'); webBtn.classList.add('is-off'); kakaoBtn.classList.add('is-off');
+      appBtn.setAttribute('aria-disabled', 'true'); webBtn.setAttribute('aria-disabled', 'true'); kakaoBtn.setAttribute('aria-disabled', 'true');
+    } else {
+      appBtn.setAttribute('href', links.app); webBtn.setAttribute('href', links.web); kakaoBtn.setAttribute('href', links.kakao);
+      appBtn.classList.remove('is-off'); webBtn.classList.remove('is-off'); kakaoBtn.classList.remove('is-off');
+      appBtn.removeAttribute('aria-disabled'); webBtn.removeAttribute('aria-disabled'); kakaoBtn.removeAttribute('aria-disabled');
+    }
+    var mt = $('#modeTransit'), mw = $('#modeWalk'), mseg = $('#modeSeg');
+    if (mt) mt.setAttribute('aria-pressed', links.mode === MODE_TRANSIT ? 'true' : 'false');
+    if (mw) mw.setAttribute('aria-pressed', links.mode === MODE_WALK ? 'true' : 'false');
+    if (mseg) mseg.setAttribute('data-active', links.mode === MODE_WALK ? 'walk' : 'transit');
+    var warn = $('#routeWarn');
+    warn.hidden = !links.reason;
+    warn.textContent = links.reason || '';
+    var gpsNote = $('#gpsNote');
+    if (gpsNote) {
+      var showGpsNote = !links.reason && links.gpsFallback && loc.status === 'fail';
+      gpsNote.hidden = !showGpsNote;
+      if (showGpsNote) {
+        gpsNote.textContent = '📍 위치 확인 실패(' + (loc.reason || '위치 권한 대기') + ') — 앱 버튼은 앱이 현재 위치를 직접 잡고, 웹·카카오는 매장 검색으로 열려요. 위치 권한을 허용하면 바로 원탭 길찾기가 돼요.';
+      }
+    }
+    $('#customNote').hidden = !links.custom;
+    setText('routeSummary', endLabel('from') + ' → ' + endLabel('to') + (links.mode === MODE_WALK ? ' · 도보' : ''));
+    syncLocBar();
+    syncEta();
+    syncRoles();
+    saveState();
+  }
+
+  function syncRoles() {
+    var f = state.from, t = state.to;
+    var df = $('#dRoleFrom'), dt = $('#dRoleTo');
+    if (df) df.hidden = !(f === picked);
+    if (dt) dt.hidden = !(t === picked);
+    var sf = $('#dSetFrom'), st = $('#dSetTo');
+    if (sf) { var onF = f === picked; sf.classList.toggle('is-on', onF); sf.setAttribute('aria-pressed', onF ? 'true' : 'false'); }
+    if (st) { var onT = t === picked; st.classList.toggle('is-on', onT); st.setAttribute('aria-pressed', onT ? 'true' : 'false'); }
+    $$('#storeList .s-card').forEach(function (card) {
+      var id = card.getAttribute('data-id');
+      var rf = card.querySelector('.role-from'), rt = card.querySelector('.role-to');
+      if (rf) rf.hidden = !(f === id);
+      if (rt) rt.hidden = !(t === id);
+      var bf = card.querySelector('.setfrom'), bt = card.querySelector('.setto');
+      if (bf) { var oF = f === id; bf.classList.toggle('is-on', oF); bf.setAttribute('aria-pressed', oF ? 'true' : 'false'); }
+      if (bt) { var oT = t === id; bt.classList.toggle('is-on', oT); bt.setAttribute('aria-pressed', oT ? 'true' : 'false'); }
+    });
+  }
+
+  /* ---- 매장 상세 카드 ---- */
+  function renderStore(id, opts) {
+    opts = opts || {};
+    var s = store(id);
+    if (!s) return;
+    picked = String(s.id);
+    var sel = $('#storeSel');
+    if (sel.value !== picked) sel.value = picked;
+    setText('dName', s.name);
+    setText('dZone', zoneShort(s.id));
+    var telHref = 'tel:' + digits(s.phone);
+    var dTel = $('#dTel');
+    dTel.setAttribute('href', telHref);
+    dTel.textContent = s.phone;
+    dTel.setAttribute('aria-label', s.name + ' ' + s.phone + ' 전화 걸기');
+    $('#dCall').setAttribute('href', telHref);
+    setText('dAddr', s.address);
+    setText('dLoc', s.location);
+    var dm = $('#dMapApp');
+    dm.setAttribute('href', 'nmap://place?lat=' + s.lat + '&lng=' + s.lng + '&name=' + enc(cleanLabel(s.name)) + '&appname=' + APPNAME);
+    dm.setAttribute('aria-label', s.name + ' 네이버 지도 앱에서 위치 보기');
+    hideFallback();
+    syncRoles();
+    if (opts.save) saveState();
+  }
+
+  function swapEndpoints() {
+    if (state.from === HERE) return false; /* 현재 위치는 도착지가 될 수 없음 */
+    var f = state.from, ft = state.fromText, t = state.to, tt = state.toText;
+    state.from = t; state.fromText = tt; state.to = f; state.toText = ft;
+    return true;
+  }
+
+  /* ---- 출발지/도착지로 설정 (같은 매장이면 자리 바꿈) ---- */
+  function setEndpoint(which, id) {
+    var s = store(id);
+    if (!s) return;
+    id = String(s.id);
+    var other = which === 'from' ? 'to' : 'from';
+    var swapped = false;
+    if (state[other] === id) {
+      if (which === 'from' && state.from === HERE) {
+        /* 출발지가 현재 위치일 땐 도착지 매장을 출발지로 옮기고 도착지는 다른 매장으로 */
+        state.from = id;
+        state.to = (id === '1') ? '11' : '1';
+        swapped = true;
+      } else {
+        swapEndpoints(); swapped = true;
+      }
+    } else {
+      state[which] = id;
+    }
+    syncForm();
+    toast(s.name + ' — ' + (which === 'from' ? '출발지' : '도착지') + '로 설정' + (swapped ? ' (자리 바꿈)' : ''));
+    var finder = $('#finder');
+    if (finder && finder.scrollIntoView) {
+      try { finder.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+
+  /* ---- v2: 최근 이동 5건 · 프리셋 · 스크롤 강조 ---- */
+  function scrollToFinder(flash) {
+    var finder = $('#finder');
+    if (finder && finder.scrollIntoView) {
+      try { finder.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+    if (flash) {
+      var box = $('#fBtns');
+      if (box) {
+        box.classList.remove('is-flash');
+        void box.offsetWidth;
+        box.classList.add('is-flash');
+        setTimeout(function () { box.classList.remove('is-flash'); }, 1900);
+      }
+    }
+  }
+  function tripKey(r) { return [r.from, r.to, r.mode, r.fromText || '', r.toText || ''].join('|'); }
+  function loadRecent() {
+    try {
+      var arr = JSON.parse(lsGet(K.recent) || '[]');
+      if (Array.isArray(arr)) {
+        recent = arr.filter(function (r) { return r && typeof r.from === 'string' && typeof r.to === 'string'; }).slice(0, 5);
+      }
+    } catch (e) { recent = []; }
+  }
+  function recordTrip() {
+    if (links.reason) return;
+    var rec = {
+      from: state.from, to: state.to,
+      fromText: state.fromText || '', toText: state.toText || '',
+      mode: state.mode === MODE_WALK ? MODE_WALK : MODE_TRANSIT, ts: Date.now()
+    };
+    var k = tripKey(rec);
+    recent = recent.filter(function (r) { return tripKey(r) !== k; });
+    recent.unshift(rec);
+    if (recent.length > 5) recent = recent.slice(0, 5);
+    lsSet(K.recent, JSON.stringify(recent));
+    renderRecent();
+  }
+  function recentFromLabel(r) {
+    if (r.from === HERE) return '📍 현재 위치';
+    if (r.from === CUSTOM) return (r.fromText || '직접 입력');
+    var s = store(r.from); return s ? s.name : '';
+  }
+  function recentToLabel(r) {
+    if (r.to === CUSTOM) return (r.toText || '직접 입력');
+    var s = store(r.to); return s ? s.name : '';
+  }
+  function renderRecent() {
+    var sec = $('#recent'), box = $('#recentChips');
+    if (!sec || !box) return;
+    box.innerHTML = '';
+    if (!recent.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    recent.forEach(function (r, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'recent-chip'; b.setAttribute('data-idx', String(i));
+      b.appendChild(document.createTextNode(recentFromLabel(r) + ' → ' + recentToLabel(r) + ' '));
+      var m = document.createElement('span'); m.className = 'rc-mode';
+      m.textContent = r.mode === MODE_WALK ? '🚶 도보' : '🚌 대중교통';
+      b.appendChild(m);
+      box.appendChild(b);
+    });
+  }
+  function applyRecent(idx) {
+    var r = recent[idx];
+    if (!r) return;
+    var f = String(r.from), t = String(r.to);
+    if (f !== HERE && f !== CUSTOM && !byId[f]) return;
+    if (t !== CUSTOM && !byId[t]) return;
+    state.from = f; state.to = t;
+    state.fromText = r.fromText || ''; state.toText = r.toText || '';
+    state.mode = r.mode === MODE_WALK ? MODE_WALK : MODE_TRANSIT;
+    syncForm();
+    if (state.from === HERE) requestLocation(false);
+    toast('최근 이동을 불러왔어요 · ' + recentFromLabel(r) + ' → ' + recentToLabel(r));
+    scrollToFinder(true);
+  }
+  function setMode(m) {
+    state.mode = (m === MODE_WALK) ? MODE_WALK : MODE_TRANSIT;
+    syncForm();
+  }
+  function applyTour(f, t, m) {
+    if (!store(f) || !store(t)) return;
+    state.from = f; state.to = t;
+    state.fromText = ''; state.toText = '';
+    state.mode = (m === MODE_WALK) ? MODE_WALK : MODE_TRANSIT;
+    syncForm();
+    scrollToFinder(true);
+    toast(store(f).name + ' → ' + store(t).name + ' · ' + (state.mode === MODE_WALK ? '도보' : '대중교통'));
+  }
+
+  function onCustomKey(ev) {
+    if (ev.key !== 'Enter') return;
+    ev.preventDefault();
+    if (links.reason) { toast(links.reason); return; }
+    ev.target.blur();
+    try { $('#navAppBtn').click(); } catch (e) {}
+  }
+
+  /* ---- init ---- */
+  var LS_THEME = 'cjung14.v2.theme';
+  var theme = lsGet(LS_THEME) || 'auto';
+  if (theme !== 'auto' && theme !== 'light' && theme !== 'dark') theme = 'auto';
+  function effectiveDark() {
+    if (theme === 'dark') return true;
+    if (theme === 'light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    var dark = effectiveDark();
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#141821' : '#eef1f7');
+    var moon = $('#icoMoon'), sun = $('#icoSun');
+    if (moon) moon.style.display = dark ? 'none' : 'block';
+    if (sun) sun.style.display = dark ? 'block' : 'none';
+    var btn = $('#btnTheme');
+    if (btn) btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+  function setTheme(t) {
+    if (t !== 'auto' && t !== 'light' && t !== 'dark') t = 'auto';
+    theme = t;
+    lsSet(LS_THEME, t);
+    applyTheme();
+  }
+  applyTheme();
+  if (window.matchMedia) {
+    var mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+    var onMq = function () { applyTheme(); };
+    if (mqDark.addEventListener) mqDark.addEventListener('change', onMq);
+    else if (mqDark.addListener) mqDark.addListener(onMq);
+  }
+  var btnTheme = $('#btnTheme');
+  if (btnTheme) {
+    btnTheme.addEventListener('click', function () {
+      var next = effectiveDark() ? 'light' : 'dark';
+      setTheme(next);
+      toast(next === 'dark' ? '🌙 다크 모드' : '☀️ 라이트 모드');
+    });
+  }
+
+  loadState();
+  loadRecent();
+  renderRecent();
+  var fromSel = $('#fromSel'), toSel = $('#toSel');
+  fromSel.addEventListener('change', function () {
+    state.from = fromSel.value;
+    syncForm();
+    if (state.from === HERE) requestLocation(false);
+    else if (state.from === CUSTOM) { try { $('#fromCustomInput').focus(); } catch (e) {} }
+  });
+  toSel.addEventListener('change', function () {
+    state.to = toSel.value;
+    syncForm();
+    if (state.to === CUSTOM) { try { $('#toCustomInput').focus(); } catch (e) {} }
+  });
+  $('#fromCustomInput').addEventListener('input', function () { state.fromText = this.value; syncForm(); });
+  $('#toCustomInput').addEventListener('input', function () { state.toText = this.value; syncForm(); });
+  $('#fromCustomInput').addEventListener('keydown', onCustomKey);
+  $('#toCustomInput').addEventListener('keydown', onCustomKey);
+  $('#swapBtn').addEventListener('click', function () {
+    if (!swapEndpoints()) { toast('출발지가 현재 위치일 땐 자리를 바꿀 수 없어요 — 출발지를 매장으로 고르면 돼요'); return; }
+    syncForm(); toast('출발 ↔ 도착을 바꿨어요');
+  });
+  $('#locBtn').addEventListener('click', function () {
+    state.from = HERE;
+    loc.ts = 0;
+    syncForm();
+    requestLocation(true);
+    toast('현재 위치를 다시 조회할게요');
+  });
+
+  /* v2: 이동수단 토글 */
+  $$('.f-mode button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setMode(btn.getAttribute('data-mode'));
+      toast(state.mode === MODE_WALK ? '🚶 도보 길찾기로 바꿨어요' : '🚌 대중교통 길찾기로 바꿨어요');
+    });
+  });
+  /* v2: 도보 순회 프리셋 (을지로 + 성북·동대문 두 줄 모두) */
+  $('#tour').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var chip = t.closest('.tour-chip');
+    if (!chip) return;
+    applyTour(chip.getAttribute('data-from'), chip.getAttribute('data-to'), chip.getAttribute('data-mode'));
+  });
+  /* v2: 최근 이동 */
+  $('#recentChips').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var chip = t.closest('.recent-chip');
+    if (!chip) return;
+    applyRecent(parseInt(chip.getAttribute('data-idx'), 10));
+  });
+
+  $('#navAppBtn').addEventListener('click', function (ev) {
+    if (links.reason) { ev.preventDefault(); toast(links.reason); return; }
+    recordTrip();
+    toast('네이버 지도 앱으로 여는 중…');
+  });
+  $('#navWebBtn').addEventListener('click', function (ev) {
+    if (links.reason) { ev.preventDefault(); return; }
+    recordTrip();
+  });
+  $('#navKakaoBtn').addEventListener('click', function (ev) {
+    if (links.reason) { ev.preventDefault(); toast(links.reason); return; }
+    recordTrip();
+  });
+
+  $('#storeSel').addEventListener('change', function () { renderStore($('#storeSel').value, { save: true }); });
+  $('#pickArea').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#dCopyPhone')) { var s = store(picked); if (s) copyText(s.phone, '번호 복사됨'); return; }
+    if (t.closest('#dCopyAddr')) { var s2 = store(picked); if (s2) copyText(s2.address, '주소 복사됨'); return; }
+    if (t.closest('#dSetFrom')) { setEndpoint('from', picked); return; }
+    if (t.closest('#dSetTo')) { setEndpoint('to', picked); return; }
+  });
+  $('#storeList').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var cp = t.closest('[data-copy]');
+    if (cp) { copyText(cp.getAttribute('data-copy'), cp.getAttribute('data-toast') || '복사됨'); return; }
+    var card = t.closest('.s-card');
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    if (t.closest('.setfrom')) { setEndpoint('from', id); return; }
+    if (t.closest('.setto')) { setEndpoint('to', id); return; }
+  });
+
+  renderStore(picked, { save: false });
+  syncForm();
+  if (state.from === HERE) requestLocation(false);
+
+  /* v2: Service Worker — HTTPS(GitHub Pages)에서만 등록, 로컬 파일에서는 조용히 무시 */
+  if ('serviceWorker' in navigator && window.isSecureContext && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
