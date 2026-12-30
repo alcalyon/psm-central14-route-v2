@@ -229,7 +229,7 @@ code{ font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospa
 .icon-btn svg{ display:block; }
 
 /* ── 공통 카드 (프로스티드 글래스) ───────── */
-.f-form, .tour-card, .recent-box, .p-form, .detail, .info-box, .all-list, .guide-box{
+.f-form, .recent-box, .p-form, .detail, .info-box, .all-list, .guide-box{
   background: var(--card-bg);
   border:1px solid var(--card-border);
   box-shadow: var(--card-shadow);
@@ -355,28 +355,6 @@ code{ font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospa
 .f-warn{ background: rgba(239,68,68,.10); color: var(--red-text); }
 .f-btns.is-flash .f-go, .f-btns.is-flash .f-web{ animation: v2flash .55s ease-in-out 3; }
 @keyframes v2flash{ 0%,100%{ box-shadow: var(--cta-shadow); } 50%{ box-shadow: 0 0 0 4px rgba(255,106,51,.38), 0 10px 22px -6px rgba(30,42,66,.42); } }
-
-/* ── 을지로 도보 순회 프리셋 ──────────────── */
-.tour{ margin-bottom:12px; }
-.tour-card{ border-radius:34px; padding:13px 13px 14px; display:grid; gap:8px; }
-.tour-head{ display:flex; align-items:center; gap:7px; }
-.tour-head h2{ margin:0; display:flex; align-items:center; gap:7px; font-size:15px; font-weight:800; letter-spacing:-.03em; color: var(--text); }
-.tour-head h2::before{ content:""; width:7px; height:7px; border-radius:50%; background: var(--dot-orange); }
-.tour-badge{ margin-left:auto; display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px; font-size:10.5px; font-weight:800; color: var(--blue-text); background: var(--chip-blue-bg); white-space:nowrap; }
-.tour-flow{ margin:0; font-size:12.5px; font-weight:700; line-height:1.5; color: var(--text-2); }
-.tour-flow .arr{ color: var(--dim); font-weight:600; }
-.tour-total{ margin:0; font-size:11.5px; font-weight:600; color: var(--muted); }
-.tour-sub{ margin:5px 0 0; padding-top:10px; border-top:1px solid var(--divider); font-size:12px; font-weight:800; color: var(--accent-text); letter-spacing:-.01em; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
-.tour-sub span{ font-size:10.5px; font-weight:600; color: var(--dim); }
-.tour-chips{ display:flex; flex-wrap:wrap; gap:6px; }
-.tour-chip{
-  min-height:40px; padding:0 13px; border-radius:999px;
-  background: var(--pill-bg); border:1px solid var(--panel-border); box-shadow: var(--pill-shadow);
-  color: var(--text-2); font-size:12px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
-  display:inline-flex; align-items:center; gap:4px; transition: transform .15s ease;
-}
-.tour-chip:active{ transform: scale(.95); }
-.tour-chip.is-direct{ background: var(--cell-active-bg); box-shadow: var(--cell-active-shadow); color: var(--accent-text); }
 
 /* ── 최근 이동 ──────────────────────────── */
 .recent{ margin-bottom:12px; }
@@ -572,38 +550,13 @@ details[open] > summary .sum-caret{ transform: rotate(-135deg) translateY(-1px);
     <div class="top-main">
       <p class="top-kicker"><span class="dot orange" aria-hidden="true"></span>PS&M 중앙팀<span class="top-tag">v2 · 네이버 지도 직결</span></p>
       <h1>중앙팀 <span class="top-num">14</span>곳</h1>
-      <p class="sub">출발 → 도착 원탭 길찾기(대중교통·도보) · 을지로 도보 순회 · 매장 조회 · 전화 걸기</p>
+      <p class="sub">출발 → 도착 원탭 길찾기(대중교통·도보) · 매장 조회 · 전화 걸기</p>
     </div>
     <button class="icon-btn" id="btnTheme" type="button" aria-label="다크 모드로 전환">
       <svg id="icoMoon" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.2 8.2 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
       <svg id="icoSun" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
     </button>
   </header>
-
-  <section class="tour" id="tour" aria-labelledby="tourTitle">
-    <div class="tour-card">
-      <div class="tour-head">
-        <h2 id="tourTitle">🚶 을지로 도보 순회</h2>
-        <span class="tour-badge">원탭 프리셋</span>
-      </div>
-      <p class="tour-flow">을지로 <span class="arr">→</span> 무교(12분) <span class="arr">→</span> 광화문(8분) <span class="arr">→</span> 공평(8분) <span class="arr">→</span> 종로센터(15분)</p>
-      <p class="tour-total">총 약 43분 · 2.5km (체류시간 별도)</p>
-      <div class="tour-chips" id="tourChips">
-        <button class="tour-chip" type="button" data-from="11" data-to="12" data-mode="walk">을지로→무교 12분</button>
-        <button class="tour-chip" type="button" data-from="12" data-to="1" data-mode="walk">무교→광화문 8분</button>
-        <button class="tour-chip" type="button" data-from="1" data-to="2" data-mode="walk">광화문→공평 8분</button>
-        <button class="tour-chip" type="button" data-from="2" data-to="3" data-mode="walk">공평→종로센터 15분</button>
-        <button class="tour-chip is-direct" type="button" data-from="11" data-to="3" data-mode="walk">을지로→종로센터 17분</button>
-      </div>
-      <p class="tour-sub">성북·동대문 도보 <span>카카오맵 실측 2026-12-30</span></p>
-      <div class="tour-chips" id="tourChips2">
-        <button class="tour-chip" type="button" data-from="9" data-to="10" data-mode="walk">시립대→전농 10분</button>
-        <button class="tour-chip" type="button" data-from="5" data-to="6" data-mode="walk">성신여대→한성대 13분</button>
-        <button class="tour-chip" type="button" data-from="6" data-to="13" data-mode="walk">한성대→대학로 18분</button>
-      </div>
-      <p class="tour-total">성신여대→한성대→대학로 약 31분 · 2.0km · 구간 0.8 / 0.8 / 1.2km (체류시간 별도)</p>
-    </div>
-  </section>
 
   <section class="finder" id="finder" aria-labelledby="findTitle">
     <div class="sec-head">
@@ -1505,7 +1458,7 @@ details[open] > summary .sum-caret{ transform: rotate(-135deg) translateY(-1px);
     }
   }
 
-  /* ---- v2: 최근 이동 5건 · 프리셋 · 스크롤 강조 ---- */
+  /* ---- v2: 최근 이동 5건 · 스크롤 강조 ---- */
   function scrollToFinder(flash) {
     var finder = $('#finder');
     if (finder && finder.scrollIntoView) {
@@ -1587,16 +1540,6 @@ details[open] > summary .sum-caret{ transform: rotate(-135deg) translateY(-1px);
     state.mode = (m === MODE_WALK) ? MODE_WALK : MODE_TRANSIT;
     syncForm();
   }
-  function applyTour(f, t, m) {
-    if (!store(f) || !store(t)) return;
-    state.from = f; state.to = t;
-    state.fromText = ''; state.toText = '';
-    state.mode = (m === MODE_WALK) ? MODE_WALK : MODE_TRANSIT;
-    syncForm();
-    scrollToFinder(true);
-    toast(store(f).name + ' → ' + store(t).name + ' · ' + (state.mode === MODE_WALK ? '도보' : '대중교통'));
-  }
-
   function onCustomKey(ev) {
     if (ev.key !== 'Enter') return;
     ev.preventDefault();
@@ -1684,14 +1627,6 @@ details[open] > summary .sum-caret{ transform: rotate(-135deg) translateY(-1px);
       setMode(btn.getAttribute('data-mode'));
       toast(state.mode === MODE_WALK ? '🚶 도보 길찾기로 바꿨어요' : '🚌 대중교통 길찾기로 바꿨어요');
     });
-  });
-  /* v2: 도보 순회 프리셋 (을지로 + 성북·동대문 두 줄 모두) */
-  $('#tour').addEventListener('click', function (ev) {
-    var t = ev.target;
-    if (!t || !t.closest) return;
-    var chip = t.closest('.tour-chip');
-    if (!chip) return;
-    applyTour(chip.getAttribute('data-from'), chip.getAttribute('data-to'), chip.getAttribute('data-mode'));
   });
   /* v2: 최근 이동 */
   $('#recentChips').addEventListener('click', function (ev) {

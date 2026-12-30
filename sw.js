@@ -1,5 +1,5 @@
 /* 중앙팀 14곳 v2 — cache-first offline Service Worker */
-var CACHE = 'psm-central14-v2-v1';
+var CACHE = 'psm-central14-v2-v2'; /* v2 → v2.1 (2026-12-30 도보 순회 프리셋 제거) */
 var ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', function (event) {
